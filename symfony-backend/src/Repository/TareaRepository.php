@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repository;
+use App\Repository;
 
 use App\Entity\Tarea;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
@@ -15,21 +15,23 @@ class TareaRepository extends ServiceEntityRepository
     {
         parent::__construct($registry, Tarea::class);
     }
-
-    //    /**
-    //     * @return Tarea[] Returns an array of Tarea objects
-    //     */
-    //    public function findByExampleField($value): array
+    //    public function findPendientesPorVencer(int $usuarioId, \DateInterval $intervalo): array
     //    {
+    //        $fechaLimiteMax = new \DateTime();
+    //        $fechaLimiteMax->add($intervalo);
+    //
     //        return $this->createQueryBuilder('t')
-    //            ->andWhere('t.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('t.id', 'ASC')
-    //            ->setMaxResults(10)
+    //            ->andWhere('t.usuario = :usuarioId')
+    //            ->andWhere('t.estado = :estado')
+    //            ->andWhere('t.fecha_limite <= :maxima')
+    //            ->setParameter('usuarioId', $usuarioId)
+    //            ->setParameter('estado', 'pendiente')
+    //            ->setParameter('maxima', $fechaLimiteMax)
+    //            ->orderBy('t.fecha_limite', 'ASC')
     //            ->getQuery()
-    //            ->getResult()
-    //        ;
+    //            ->getResult();
     //    }
+    //}
 
     //    public function findOneBySomeField($value): ?Tarea
     //    {
