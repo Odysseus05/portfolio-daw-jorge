@@ -289,13 +289,7 @@ Reemplaza el contenido por:
 
 namespace App\Controller;
 
-use App\Repository\TareaRepository;
-use App\Service\TareaManager;
-use Doctrine\ORM\EntityManagerInterface;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use App\Repository\TareaRepository;use App\TareaManager;use Doctrine\ORM\EntityManagerInterface;use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;use Symfony\Component\HttpFoundation\JsonResponse;use Symfony\Component\HttpFoundation\Request;use Symfony\Component\Routing\Annotation\Route;
 
 #[Route('/api/tasks')]
 class TaskController extends AbstractController
@@ -420,12 +414,7 @@ Sustituye el contenido por:
 
 namespace App\Controller\Admin;
 
-use App\Repository\UsuarioRepository;
-use App\Service\AdministradorUsuarioService;
-use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use App\AdministradorUsuarioService;use App\Repository\UsuarioRepository;use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;use Symfony\Component\HttpFoundation\JsonResponse;use Symfony\Component\HttpFoundation\Request;use Symfony\Component\Routing\Annotation\Route;
 
 #[Route('/api/admin/users')]
 class UsuarioController extends AbstractController
