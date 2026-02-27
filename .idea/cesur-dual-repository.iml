@@ -134,6 +134,9 @@
       <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/twig/extra-bundle" />
       <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/twig/twig" />
       <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/webmozart/assert" />
+      <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/nelmio/cors-bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/lcobucci/jwt" />
+      <excludeFolder url="file://$MODULE_DIR$/symfony-backend/vendor/lexik/jwt-authentication-bundle" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

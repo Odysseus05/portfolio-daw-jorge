@@ -4,7 +4,113 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="" />
+    <list default="true" id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/angular-frontend/proxy.conf.json" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/services/auth-service.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/login-component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/symfony-backend/config/jwt/private.pem" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/symfony-backend/config/jwt/public.pem" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/.editorconfig" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/.editorconfig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/.vscode/extensions.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/.vscode/extensions.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/.vscode/launch.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/.vscode/launch.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/.vscode/tasks.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/.vscode/tasks.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/angular.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/angular.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/public/favicon.ico" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/public/favicon.ico" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.spec.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.spec.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/main.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/main.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/styles.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/styles.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tailwind.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tailwind.config.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.spec.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.spec.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/.env.dev" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env.dev" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/.env.test" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env.test" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/app.js" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/app.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/bootstrap.js" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/bootstrap.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/controllers.json" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/controllers.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/controllers/csrf_protection_controller.js" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/controllers/csrf_protection_controller.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/controllers/hello_controller.js" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/controllers/hello_controller.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/assets/styles/app.css" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/assets/styles/app.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/compose.override.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/compose.override.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/compose.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/composer.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/composer.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/bundles.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/asset_mapper.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/asset_mapper.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/cache.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/cache.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/csrf.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/csrf.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/debug.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/debug.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/doctrine.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/doctrine.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/doctrine_migrations.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/doctrine_migrations.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/framework.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/mailer.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/mailer.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/messenger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/messenger.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/monolog.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/monolog.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/notifier.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/notifier.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/property_info.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/property_info.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/routing.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/routing.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/translation.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/translation.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/twig.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/twig.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/validator.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/validator.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/web_profiler.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/web_profiler.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/preload.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/preload.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes/framework.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes/framework.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes/security.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes/security.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes/web_profiler.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes/web_profiler.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/config/services.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/services.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/docker/php/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/docker/php/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/importmap.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/importmap.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/migrations/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225080548.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225080548.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225081522.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225081522.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225084009.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225084009.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/phpunit.xml.dist" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/phpunit.xml.dist" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/public/index.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/public/index.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/Admin/UsuarioController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/Admin/UsuarioController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/HealthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/HealthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/TaskController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/TaskController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Entity/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Entity/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Entity/Tarea.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Entity/Tarea.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Entity/Usuario.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Entity/Usuario.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Kernel.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Kernel.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Repository/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Repository/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Repository/TareaRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Repository/TareaRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Repository/UsuarioRepository.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Repository/UsuarioRepository.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/templates/admin/usuario/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/templates/admin/usuario/index.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/templates/base.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/templates/base.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/templates/health/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/templates/health/index.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/templates/task/index.html.twig" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/templates/task/index.html.twig" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/tests/bootstrap.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/tests/bootstrap.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/translations/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/translations/.gitignore" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -14,8 +120,21 @@
     <pharConfigPath>$PROJECT_DIR$/symfony-backend/composer.json</pharConfigPath>
     <execution />
   </component>
+  <component name="EmbeddingIndexingInfo">
+    <option name="cachedIndexableFilesCount" value="1751" />
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/angular-frontend/src/app/shared/services/auth-service.ts" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/symfony-backend/config/packages/nelmio_cors.yaml" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/symfony-backend/src/Entity/Usuario.php" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/bin/php">
     <include_path>
@@ -149,6 +268,9 @@
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/lexer" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/form" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/sql-formatter" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/nelmio/cors-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/lexik/jwt-authentication-bundle" />
     </include_path>
   </component>
   <component name="ProblemsViewState">
@@ -162,22 +284,26 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;ejercicio5-jorge&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/home/jorge/cesur-dual-repository&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "com.google.cloudcode.ide_session_index": "20260226_0005",
+    "git-widget-placeholder": "ejercicio2.4-jorge",
+    "last_opened_file_path": "/home/jorge/cesur-dual-repository",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "settings.editor.selected.configurable": "settings.angularservice",
+    "ts.external.directory.path": "/home/jorge/cesur-dual-repository/angular-frontend/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RunManager">
     <configuration name="Main" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
       <TestRunner configuration_file="$PROJECT_DIR$/symfony-backend/phpunit.xml.dist" scope="XML" use_alternative_configuration_file="true" />
@@ -201,10 +327,22 @@
       <updated>1771916135032</updated>
       <workItem from="1771916136198" duration="10586000" />
       <workItem from="1772000683463" duration="12242000" />
+      <workItem from="1772089033378" duration="6047000" />
+      <workItem from="1772095366634" duration="1260000" />
+      <workItem from="1772096659643" duration="1875000" />
+      <workItem from="1772098568563" duration="974000" />
+      <workItem from="1772099569163" duration="1122000" />
+      <workItem from="1772101274322" duration="4185000" />
+      <workItem from="1772109274297" duration="36000" />
+      <workItem from="1772109375508" duration="6586000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
   </component>
 </project>
