@@ -2,42 +2,56 @@
 
 namespace App\Controller\Admin;
 
+use App\Repository\UsuarioRepository;
 use App\Service\AdministradorUsuarioService;
-use App\Entity\Usuario;
-use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 
-#[Route('/api/admin/users', name: 'api_admin_users_')]
+#[Route('/api/admin/users')]
 class UsuarioController extends AbstractController
 {
-    private $usuarioService;
-    private $entityManager;
-
-    public function __construct(AdministradorUsuarioService $usuarioService, EntityManagerInterface $entityManager)
-    {
-        $this->usuarioService = $usuarioService;
-        $this->entityManager = $entityManager;
+    public function __construct(
+        private readonly AdministradorUsuarioService $adminUsuarios, // capa de negocio
+        private readonly UsuarioRepository $usuarioRepository        // acceso directo para finds
+    ) {
     }
 
-    #[Route('', name: 'create', methods: ['POST'])]
-    public function create($request): JsonResponse { /* ... lógica que ya tienes ... */ }
+    #[Route('', name: 'api_admin_users_list', methods: ['GET'])]
+    public function list(Request $request): JsonResponse
+    {
+        $term = $request->query->get('q'); // parámetro opcional de búsqueda
+        $usuarios = $this->adminUsuarios->listar($term); // reutiliza el servicio
 
-    #[Route('/{id}/reset-password', name: 'reset_password', methods: ['POST'])]
+        return $this->json($usuarios);
+    }
+
+    #[Route('', name: 'api_admin_users_create', methods: ['POST'])]
+    public function create(Request $request): JsonResponse
+    {
+        $payload = json_decode($request->getContent(), true) ?? []; // payload de creación
+        $usuario = $this->adminUsuarios->crear($payload);          // valida, hashea y persiste
+
+        return $this->json($usuario, JsonResponse::HTTP_CREATED);
+    }
+
+    #[Route('/{id}/reset-password', name: 'api_admin_users_reset_password', methods: ['POST'])]
     public function resetPassword(int $id): JsonResponse
     {
-        $usuario = $this->entityManager->getRepository(Usuario::class)->find($id);
-        if (!$usuario) return new JsonResponse(['error' => 'Usuario no encontrado'], 404);
+        $usuario = $this->usuarioRepository->find($id); // buscamos el usuario objetivo
 
-        // Generamos una clave aleatoria simple para la práctica
-        $nuevaClave = bin2hex(random_bytes(4)) . '!';
-        $usuario->setPassword($nuevaClave);
-        $this->entityManager->flush();
+        if (!$usuario) {
+            return $this->json(['message' => 'Usuario no encontrado'], JsonResponse::HTTP_NOT_FOUND);
+        }
 
-        return new JsonResponse([
-            'status' => 'Password reseteado con éxito',
-            'nueva_password_provisional' => $nuevaClave
+        $passwordTemporal = $this->adminUsuarios->resetearPassword($usuario); // devuelve la contraseña temporal
+
+        return $this->json([
+            'message' => 'Password reseteada correctamente',
+            'passwordTemporal' => $passwordTemporal,
         ]);
     }
 }
+
+
