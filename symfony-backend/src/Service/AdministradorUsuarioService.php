@@ -13,6 +13,7 @@ use Psr\Log\LoggerInterface;
 class AdministradorUsuarioService
 {
     public function __construct(
+        private readonly UsuarioRepository $usuarioRepository,
         private readonly UserPasswordHasherInterface $passwordHasher,
         private readonly EntityManagerInterface $entityManager,
         private readonly NotificacionUsuario $notificacionUsuario,
@@ -25,7 +26,7 @@ class AdministradorUsuarioService
      */
     public function listar(?string $busqueda = null): array
     {
-        return $this->usuarioRepository->buscarPorEmailONombre($busqueda); // delegamos la búsqueda
+        return $this->usuarioRepository->buscarPorEmailONombre($busqueda);
     }
 
     /**
@@ -33,7 +34,7 @@ class AdministradorUsuarioService
      */
     public function crear(array $payload): Usuario
     {
-        $email = $payload['email'] ?? null;       // campos obligatorios
+        $email = $payload['email'] ?? null;
         $password = $payload['password'] ?? null;
 
         if (!$email || !$password) {
@@ -45,7 +46,7 @@ class AdministradorUsuarioService
             ->setNombre($payload['nombre'] ?? 'Usuario sin nombre')
             ->setRoles($payload['roles'] ?? ['ROLE_USER']); // garantiza al menos ROLE_USER
 
-        // Importante: jamás guardes la contraseña sin hashear
+
         $usuario->setPassword($this->passwordHasher->hashPassword($usuario, $password));
 
         $this->entityManager->persist($usuario);
@@ -66,7 +67,7 @@ class AdministradorUsuarioService
     }
 
     /**
-     * Genera una contraseña temporal, la guarda hasheada y devuelve la versión en texto claro.
+     * Genera una contraseña temporal, la guarda y devuelve la versión en texto claro.
      */
     public function resetearPassword(Usuario $usuario): string
     {
@@ -77,7 +78,7 @@ class AdministradorUsuarioService
 
         $this->logger->info('Password reseteada por admin.', ['usuarioId' => $usuario->getId()]);
 
-        return $passwordTemporal; // el controlador la devolverá para comunicarla al usuario
+        return $passwordTemporal;
 
         $this->logger->info('Password reseteada por admin.', ['usuarioId' => $usuario->getId()]);
 

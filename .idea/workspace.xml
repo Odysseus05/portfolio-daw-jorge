@@ -5,22 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Service/NotificacionUsuario.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/symfony-backend/templates/emails/bienvenida.html.twig" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/symfony-backend/templates/emails/reset_password.html.twig" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Command/CreateAdminCommand.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Command/ProbarMailerCommand.php" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/jwt/private.pem" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/jwt/private.pem" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/jwt/public.pem" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/jwt/public.pem" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/mailer.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/mailer.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/messenger.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/messenger.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/Admin/UsuarioController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/Admin/UsuarioController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/AuthController.php" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,7 +21,7 @@
     <execution />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="883" />
+    <option name="cachedIndexableFilesCount" value="188" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -202,8 +191,9 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "com.google.cloudcode.ide_session_index": "20260302_0001",
-    "git-widget-placeholder": "ejercicio-5",
+    "SHELLCHECK.PATH": "/home/jorge/.local/share/JetBrains/PhpStorm2025.3/Shell Script/shellcheck",
+    "com.google.cloudcode.ide_session_index": "20260302_0002",
+    "git-widget-placeholder": "ejercicio-2.6",
     "last_opened_file_path": "/home/jorge/cesur-dual-repository",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -250,6 +240,7 @@
       <workItem from="1772179585545" duration="17128000" />
       <workItem from="1772355058757" duration="10628000" />
       <workItem from="1772432073011" duration="1094000" />
+      <workItem from="1772435884616" duration="7995000" />
     </task>
     <servers />
   </component>
