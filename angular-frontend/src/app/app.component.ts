@@ -5,6 +5,11 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet],
-  template: '<router-outlet></router-outlet>'
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
 })
-export class AppComponent {}
+export class AppComponent {
+  public title = 'Onboarding Angular · Demo';
+  public subtitle = 'Tu primera SPA conectada al backend Symfony';
+  public description = 'Explora la estructura standalone, Tailwind y los primeros flujos de la aplicación.';
+}
