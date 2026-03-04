@@ -13,26 +13,20 @@ services:
         condition: service_healthy
     ports:
       - "8000:8000"
+    networks:
+      - symfony_network
     command: >
       bash -c "
         until pg_isready -h db -U symfony -d symfony_db; do
           sleep 2;
         done;
-        
         if [ ! -f /var/www/app/vendor/autoload.php ]; then
           composer install;
         fi
-        
         php bin/console doctrine:database:create --if-not-exists;
         php bin/console doctrine:schema:update --force;
-
-        if symfony server:status > /dev/null 2>&1; then
-          symfony server:stop;
-        fi
-
         symfony server:start --no-tls --port=8000 --allow-all-ip;
       "
-
 
   db:
     image: postgres:17
@@ -46,6 +40,8 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    networks:
+      - symfony_network
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U symfony -d symfony_db"]
       interval: 10s
@@ -65,8 +61,13 @@ services:
       - backend
     ports:
       - "4200:4200"
+    networks:
+      - symfony_network
     command: ["sh", "-c", "npm install && ng serve --host 0.0.0.0 --poll 2000 --watch"]
 
+networks:
+  symfony_network:
+    driver: bridge
 
 volumes:
   pgdata:

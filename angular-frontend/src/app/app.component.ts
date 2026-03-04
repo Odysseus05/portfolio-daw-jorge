@@ -7,7 +7,8 @@ import { RouterOutlet } from '@angular/router';
   imports: [RouterOutlet],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
-})
+} as any)
+
 export class AppComponent {
   public title = 'Onboarding Angular · Demo';
   public subtitle = 'Tu primera SPA conectada al backend Symfony';

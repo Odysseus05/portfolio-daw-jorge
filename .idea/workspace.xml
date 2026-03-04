@@ -5,23 +5,57 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Command/CreateAdminCommand.php" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/symfony-backend/src/Command/ProbarMailerCommand.php" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/login/login.component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/landing-page-component/landing-page-component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/landing-page-component/landing-page-component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/back-to-landing-button/back-to-landing-button.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/back-to-landing-button/back-to-landing-button.spec.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/back-to-landing-button/back-to-landing-button.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/page-title/page-title.spec.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/page-title/page-title.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.config.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.config.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.component.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register.spec.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/login-component.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.app.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.app.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/docker/php/docker-entrypoint.sh" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/AdministradorUsuarioService.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="ComposerConfigs">
+    <option name="configs">
+      <option value="$PROJECT_DIR$/symfony-backend/composer.json" />
+    </option>
+  </component>
   <component name="ComposerSettings" synchronizationState="SYNCHRONIZE">
-    <pharConfigPath>$PROJECT_DIR$/symfony-backend/composer.json</pharConfigPath>
+    <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
     <execution />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="188" />
+    <option name="cachedIndexableFilesCount" value="1613" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -38,138 +72,153 @@
   </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="/bin/php">
     <include_path>
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/messenger" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/translation" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/collections" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-mbstring" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/migrations" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/nikic/php-parser" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/asset" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/instantiator" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/monolog-bridge" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/persistence" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/config" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/inflector" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-foundation" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-migrations-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/translation-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/stopwatch" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-file-iterator" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-timer" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-text-template" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-invoker" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-code-coverage" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/phpunit" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/myclabs/deep-copy" />
+      <path value="$PROJECT_DIR$/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/vendor/composer" />
+      <path value="$PROJECT_DIR$/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/vendor/psr/event-dispatcher" />
+      <path value="$PROJECT_DIR$/vendor/psr/log" />
+      <path value="$PROJECT_DIR$/vendor/egulias/email-validator" />
+      <path value="$PROJECT_DIR$/vendor/symfony/mailer" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-intl-idn" />
+      <path value="$PROJECT_DIR$/vendor/symfony/service-contracts" />
+      <path value="$PROJECT_DIR$/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/vendor/symfony/mime" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/vendor/symfony/event-dispatcher" />
+      <path value="$PROJECT_DIR$/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/vendor/symfony/deprecation-contracts" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/composer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/collections" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/dbal" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/deprecations" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-migrations-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/event-manager" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/inflector" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/instantiator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/migrations" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/orm" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/persistence" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/sql-formatter" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/egulias/email-validator" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/container" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/cache" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/event-dispatcher" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/log" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/link" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/clock" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/masterminds/html5" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/monolog/monolog" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/myclabs/deep-copy" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/nikic/php-parser" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/phar-io/manifest" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/phar-io/version" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/webmozart/assert" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/masterminds/html5" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/global-state" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/complexity" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/recursion-context" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-reflector" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-enumerator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/reflection-common" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/reflection-docblock" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/type-resolver" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpstan/phpdoc-parser" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-code-coverage" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-file-iterator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-invoker" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-text-template" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/php-timer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpunit/phpunit" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/cache" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/clock" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/container" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/event-dispatcher" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/link" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/psr/log" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/cli-parser" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/code-unit" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/code-unit-reverse-lookup" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/comparator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/complexity" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/diff" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/environment" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/exporter" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/global-state" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/lines-of-code" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-enumerator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-reflector" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/recursion-context" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/resource-operations" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/type" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/version" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/comparator" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/environment" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/deprecation-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/exporter" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/code-unit" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/twig" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dependency-injection" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/resource-operations" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/extra-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/mime" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/code-unit-reverse-lookup" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/validator" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-php83" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-php84" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/browser-kit" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-client-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dom-crawler" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/css-selector" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/property-access" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/monolog-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/theseer/tokenizer" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-grapheme" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/event-dispatcher-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/yaml" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-icu" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/cache" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/doctrine-bridge" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/reflection-docblock" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/options-resolver" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/type-resolver" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/asset" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/asset-mapper" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpdocumentor/reflection-common" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/twig-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/runtime" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/doctrine-messenger" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/browser-kit" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/cache" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/cache-contracts" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/clock" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-kernel" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/mailer" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/phpunit-bridge" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/finder" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/monolog/monolog" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-csrf" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/expression-language" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/maker-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-core" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-http" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/web-link" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/var-exporter" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/web-profiler-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/string" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/service-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/var-dumper" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-idn" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/serializer" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/ux-turbo" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/stimulus-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/type-info" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/config" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/console" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/css-selector" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/debug-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dependency-injection" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/deprecation-contracts" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/doctrine-bridge" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/doctrine-messenger" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dom-crawler" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dotenv" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/error-handler" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/event-dispatcher" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/flex" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/notifier" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/cache-contracts" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/property-info" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/phpstan/phpdoc-parser" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/console" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/process" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/framework-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/password-hasher" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-normalizer" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/intl" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/dbal" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/event-dispatcher-contracts" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/expression-language" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/filesystem" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/event-manager" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/twig-bridge" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/orm" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-client" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/deprecations" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/dotenv" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/lexer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/finder" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/flex" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/form" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/sql-formatter" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/framework-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-client" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-client-contracts" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-foundation" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/http-kernel" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/intl" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/mailer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/maker-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/messenger" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/mime" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/monolog-bridge" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/monolog-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/notifier" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/options-resolver" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/password-hasher" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/phpunit-bridge" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-grapheme" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-icu" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-idn" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-intl-normalizer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-mbstring" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-php83" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/polyfill-php84" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/process" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/property-access" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/property-info" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/routing" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/runtime" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-core" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-csrf" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/security-http" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/serializer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/service-contracts" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/stimulus-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/stopwatch" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/string" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/translation" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/translation-contracts" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/twig-bridge" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/twig-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/type-info" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/ux-turbo" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/validator" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/var-dumper" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/var-exporter" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/web-link" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/web-profiler-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/symfony/yaml" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/theseer/tokenizer" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/extra-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/twig" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/webmozart/assert" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/nelmio/cors-bundle" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/lexik/jwt-authentication-bundle" />
     </include_path>
   </component>
@@ -192,19 +241,29 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "SHELLCHECK.PATH": "/home/jorge/.local/share/JetBrains/PhpStorm2025.3/Shell Script/shellcheck",
-    "com.google.cloudcode.ide_session_index": "20260302_0002",
-    "git-widget-placeholder": "ejercicio-2.6",
+    "com.google.cloudcode.ide_session_index": "20260303_0007",
+    "git-widget-placeholder": "ejercicio-3.2",
     "last_opened_file_path": "/home/jorge/cesur-dual-repository",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "settings.angularservice",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "ts.external.directory.path": "/home/jorge/cesur-dual-repository/angular-frontend/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
+      "TEXT"
+    ]
   }
 }]]></component>
+  <component name="RunAnythingCache">
+    <option name="myCommands">
+      <command value="templateUrl: './app.component.html'" />
+    </option>
+  </component>
   <component name="RunManager">
     <configuration name="Main" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
       <TestRunner configuration_file="$PROJECT_DIR$/symfony-backend/phpunit.xml.dist" scope="XML" use_alternative_configuration_file="true" />
@@ -240,12 +299,30 @@
       <workItem from="1772179585545" duration="17128000" />
       <workItem from="1772355058757" duration="10628000" />
       <workItem from="1772432073011" duration="1094000" />
-      <workItem from="1772435884616" duration="7995000" />
+      <workItem from="1772435884616" duration="8840000" />
+      <workItem from="1772518869742" duration="7690000" />
+      <workItem from="1772528664019" duration="763000" />
+      <workItem from="1772529464401" duration="5418000" />
+      <workItem from="1772534952450" duration="1033000" />
+      <workItem from="1772536350588" duration="9163000" />
+      <workItem from="1772550489238" duration="1703000" />
+      <workItem from="1772552278015" duration="6528000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
