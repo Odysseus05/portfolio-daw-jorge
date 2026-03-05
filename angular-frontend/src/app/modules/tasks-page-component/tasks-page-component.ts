@@ -1,42 +1,59 @@
-import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { trigger, transition, style, animate, query, stagger } from '@angular/animations';
-import { PageTitle } from '../../shared/components/page-title/page-title';
-import { BackToLandingButtonComponent } from '../../shared/components/back-to-landing-button/back-to-landing-button';
+import { Component, OnInit } from "@angular/core";
+import { CommonModule } from "@angular/common";
+import { TaskFormComponent } from "./components/tasks-form-component/tasks-form-component";
 
 interface Task {
   title: string;
-  status: 'pendiente' | 'en progreso' | 'completada';
-  dueDate: string | null;
+  description: string;
+  status: 'pendiente' | 'en-progreso' | 'completada';
+  dueDate: string ;
 }
-
 @Component({
-  selector: 'app-tasks-page',
+  selector: "app-tasks-page-component",
   standalone: true,
-  imports: [CommonModule, PageTitle, BackToLandingButtonComponent],
-  templateUrl: './tasks-page-component.html',
-  host: {
-    '[@listAnimation]': ''
-  },
-  animations: [
-    trigger('listAnimation', [
-      transition('* <=> *', [
-        query(':enter', [
-          style({ opacity: 0, transform: 'translateY(20px)' }),
-          stagger('100ms', [
-            animate('500ms ease-out', style({ opacity: 1, transform: 'translateY(0)' }))
-          ])
-        ], { optional: true })
-      ])
-    ])
-  ]
+  imports: [CommonModule, TaskFormComponent],
+  templateUrl: "./tasks-page-component.html",
 })
-export class TasksPageComponent {
-  userName: string = 'Jorge';
-
-  tasks: Task[] = [
-    { title: 'Aprender Angular', status: 'en progreso', dueDate: '2025-11-15' },
-    { title: 'Practicar con TypeScript', status: 'pendiente', dueDate: '2025-11-20' },
-    { title: 'Estudiar Tailwind', status: 'completada', dueDate: null }
+export class TasksPageComponent implements OnInit {
+  tasks: any[] = [
+    { title: "Aprender Angular", status: "en progreso", dueDate: "2025-11-15" },
+    { title: "Practicar con TypeScript", status: "pendiente", dueDate: "2025-11-20" },
+    { title: "Estudiar Tailwind", status: "completada", dueDate: null },
+    { title: "Preparar presentaciones", status: "pendiente", dueDate: "2025-12-05" },
+    { title: "Revisar pull requests", status: "en progreso", dueDate: null },
   ];
+
+
+  ngOnInit(): void {
+    const savedTasks = localStorage.getItem('mis_tareas');
+    if (savedTasks) {
+      this.tasks = JSON.parse(savedTasks);
+    }
+  }
+
+
+  private saveToLocalStorage(): void {
+    localStorage.setItem('mis_tareas', JSON.stringify(this.tasks));
+  }
+
+  onTaskSubmitted(newTask: any): void {
+    this.tasks.unshift({
+      title: newTask.titulo,
+      description: newTask.descripcion,
+      status: newTask.estado,
+      dueDate: newTask.fechaLimite
+    });
+    this.saveToLocalStorage();
+  }
+
+
+  deleteTask(taskToDelete: any): void {
+    this.tasks = this.tasks.filter(t => t !== taskToDelete);
+    this.saveToLocalStorage();
+  }
+
+
+  getCompletedCount(): number {
+    return this.tasks.filter(t => t.status === 'completada').length;
+  }
 }
