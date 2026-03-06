@@ -1,0 +1,41 @@
+<div class="login-card">
+  <div class="header">
+    <div class="logo-circle">
+      <i class="fa-solid fa-lock"></i>
+    </div>
+    <h2>Gestión de Tareas</h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-group" [class.error]="form.get('email')?.invalid && form.get('email')?.touched">
+      <label><i class="fa-solid fa-envelope"></i> Email</label>
+      <input type="email" formControlName="email" placeholder="usuario@correo.com">
+      <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">Email no válido</small>
+    </div>
+
+    <div class="form-group" [class.error]="form.get('password')?.invalid && form.get('password')?.touched">
+      <label><i class="fa-solid fa-key"></i> Contraseña</label>
+      <div class="password-wrapper">
+        <input type="password" formControlName="password" placeholder="••••••••">
+      </div>
+      <small *ngIf="form.get('password')?.invalid && form.get('password')?.touched">Mínimo 6 caracteres</small>
+    </div>
+
+    <button type="submit" [disabled]="form.invalid || loading">
+      <ng-container *ngIf="!loading">
+        <span>Entrar al Sistema</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </ng-container>
+
+      <ng-container *ngIf="loading">
+        <i class="fa-solid fa-circle-notch fa-spin"></i>
+        <span>Cargando...</span>
+      </ng-container>
+    </button>
+
+    <div class="footer">
+      <p>¿Nuevo aquí? <a [routerLink]="['/register']">Crear cuenta</a></p>
+    </div>
+  </form>
+</div>

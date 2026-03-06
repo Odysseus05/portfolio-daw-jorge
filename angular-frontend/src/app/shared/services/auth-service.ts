@@ -2,20 +2,30 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
+
 type LoginPayload = { email: string; password: string };
 type RegisterPayload = { email: string; password: string; nombre?: string };
 type LoginResponse = { token: string };
 
-@Injectable({ providedIn: 'root' })
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthService {
   private http = inject(HttpClient);
-  private API = '/api'; // Aquí usamos el prefijo del proxy que acabamos de ver
+
+
+  private API = '/api';
 
   login(payload: LoginPayload): Observable<LoginResponse> {
     return this.http.post<LoginResponse>(`${this.API}/login`, payload).pipe(
-      tap((res) => localStorage.setItem('token', res.token))
+      tap((res) => {
+        if (res.token) {
+          localStorage.setItem('token', res.token);
+        }
+      })
     );
   }
+
 
   register(payload: RegisterPayload): Observable<{ message: string }> {
     return this.http.post<{ message: string }>(`${this.API}/auth/register`, payload);
