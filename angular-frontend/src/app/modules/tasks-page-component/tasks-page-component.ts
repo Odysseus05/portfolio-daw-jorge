@@ -1,59 +1,53 @@
-import { Component, OnInit } from "@angular/core";
-import { CommonModule } from "@angular/common";
-import { TaskFormComponent } from "./components/tasks-form-component/tasks-form-component";
+import { CommonModule } from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
+import { BackToLandingButtonComponent } from '@shared/components/back-to-landing-button/back-to-landing-button';
+import { PageTitleComponent } from '@shared/components/page-title/page-title';
+import { TaskFormComponent } from './components/tasks-form-component/tasks-form-component';
+import { TaskListComponent } from './components/task-list-component/task-list-component';
+import { TaskFiltersComponent } from './components/task-filters-component/task-filters-component';
+import { TaskApiService } from '@features/tasks/data/task-api.service';
+import { TaskPayload, TaskFilters } from '@shared/interfaces/tasks';
 
-interface Task {
-  title: string;
-  description: string;
-  status: 'pendiente' | 'en-progreso' | 'completada';
-  dueDate: string ;
-}
 @Component({
-  selector: "app-tasks-page-component",
+  selector: 'app-tasks-page',
   standalone: true,
-  imports: [CommonModule, TaskFormComponent],
-  templateUrl: "./tasks-page-component.html",
+  imports: [
+    CommonModule,
+    BackToLandingButtonComponent,
+    PageTitleComponent,
+    TaskFormComponent,
+    TaskListComponent,
+    TaskFiltersComponent
+  ],
+  templateUrl: './tasks-page-component.html',
 })
-export class TasksPageComponent implements OnInit {
-  tasks: any[] = [
-    { title: "Aprender Angular", status: "en progreso", dueDate: "2025-11-15" },
-    { title: "Practicar con TypeScript", status: "pendiente", dueDate: "2025-11-20" },
-    { title: "Estudiar Tailwind", status: "completada", dueDate: null },
-    { title: "Preparar presentaciones", status: "pendiente", dueDate: "2025-12-05" },
-    { title: "Revisar pull requests", status: "en progreso", dueDate: null },
-  ];
+export class TasksPageComponent {
+  @ViewChild(TaskListComponent) list?: TaskListComponent;
 
+  constructor(private readonly api: TaskApiService) {}
 
-  ngOnInit(): void {
-    const savedTasks = localStorage.getItem('mis_tareas');
-    if (savedTasks) {
-      this.tasks = JSON.parse(savedTasks);
-    }
+  get totalTasks(): number {
+    return (this.list as any)?.tasksSubject?.value?.length || 0;
   }
 
-
-  private saveToLocalStorage(): void {
-    localStorage.setItem('mis_tareas', JSON.stringify(this.tasks));
+  get completedTasks(): number {
+    const tasks = (this.list as any)?.tasksSubject?.value || [];
+    return tasks.filter((t: any) => t.estado === 'completada').length;
   }
 
-  onTaskSubmitted(newTask: any): void {
-    this.tasks.unshift({
-      title: newTask.titulo,
-      description: newTask.descripcion,
-      status: newTask.estado,
-      dueDate: newTask.fechaLimite
+  onTaskSubmitted(payload: TaskPayload) {
+    this.api.createTask(payload).subscribe({
+      next: () => {
+        this.list?.loadTasks();
+      },
+      error: (err: any) => console.error('Error al crear tarea:', err)
     });
-    this.saveToLocalStorage();
   }
 
-
-  deleteTask(taskToDelete: any): void {
-    this.tasks = this.tasks.filter(t => t !== taskToDelete);
-    this.saveToLocalStorage();
-  }
-
-
-  getCompletedCount(): number {
-    return this.tasks.filter(t => t.status === 'completada').length;
+  onFiltersApply(f: TaskFilters) {
+    this.list?.loadTasks({
+      q: f.q,
+      estado: f.estado
+    });
   }
 }

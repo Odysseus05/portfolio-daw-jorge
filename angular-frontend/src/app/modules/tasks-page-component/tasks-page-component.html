@@ -1,67 +1,37 @@
-<div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 p-4 md:p-8">
-  <div class="max-w-4xl mx-auto">
+<div class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-blue-50 to-indigo-200 p-4 md:p-12">
+  <div class="max-w-5xl mx-auto">
 
-    <h1 class="text-5xl font-black mb-10 text-center text-transparent bg-clip-text bg-gradient-to-r from-blue-700 via-indigo-500 to-purple-600 animate-gradient">
-      Gestor de Tareas
-    </h1>
+    <div class="flex justify-between items-center mb-8">
+      <app-back-to-landing-button></app-back-to-landing-button>
+      <span class="px-4 py-1.5 bg-white/50 backdrop-blur-sm border border-white/50 rounded-full text-xs font-bold text-indigo-600 uppercase shadow-sm">v2.0 Beta</span>
+    </div>
 
-    <div class="flex gap-4 mb-10">
-      <div class="bg-white/70 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-white flex-1 flex flex-col items-center">
-        <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">Total</p>
-        <p class="text-3xl font-black text-blue-600">{{ tasks.length }}</p>
+    <header class="text-center mb-12">
+      <app-page-title title="Gestor de Tareas"></app-page-title>
+    </header>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
+      <div class="bg-white/60 backdrop-blur-xl p-5 rounded-3xl border border-white shadow-sm">
+        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-1">Total</span>
+        <p class="text-4xl font-black text-slate-800">{{ totalTasks }}</p>
       </div>
-      <div class="bg-white/70 backdrop-blur-md p-4 rounded-2xl shadow-sm border border-white flex-1 flex flex-col items-center">
-        <p class="text-gray-500 text-xs font-bold uppercase tracking-widest">Hechas</p>
-        <p class="text-3xl font-black text-green-600">{{ getCompletedCount() }}</p>
+      <div class="bg-white/60 backdrop-blur-xl p-5 rounded-3xl border border-white shadow-sm">
+        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-1">Hechas</span>
+        <p class="text-4xl font-black text-slate-800">{{ completedTasks }}</p>
       </div>
     </div>
 
-    <app-tasks-form-component (submitted)="onTaskSubmitted($event)"></app-tasks-form-component>
+    <div class="bg-white/80 backdrop-blur-2xl p-8 rounded-[2rem] shadow-2xl border border-white/20 mb-16">
+      <h2 class="text-xl font-bold mb-6 text-slate-800">＋ Crear Nueva Tarea</h2>
+      <app-tasks-form-component (submitted)="onTaskSubmitted($any($event))"></app-tasks-form-component>
+    </div>
 
-    <div class="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 mb-12">
-      <h2 class="text-xl font-bold mb-6 text-gray-800 flex items-center">
-        <span class="bg-blue-500 w-1.5 h-5 rounded-full mr-2"></span>
-        Nueva Tarea
-      </h2>
+    <div class="space-y-8">
+      <h2 class="text-3xl font-black text-slate-900 tracking-tight">Mis Tareas</h2>
 
+      <app-task-filters (filtersChanged)="onFiltersApply($event)"></app-task-filters>
 
-
-    <div>
-      <h2 class="text-2xl font-bold text-gray-800 mb-6">Mis Tareas</h2>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <div *ngFor="let task of tasks"
-             class="bg-white p-6 rounded-2xl shadow-sm border border-white/60 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 animate-in fade-in slide-in-from-bottom-4 relative overflow-hidden">
-
-          <div [ngClass]="{
-              'bg-yellow-400': task.status === 'pendiente',
-              'bg-blue-400': task.status === 'en progreso',
-              'bg-green-500': task.status === 'completada'
-            }" class="absolute left-0 top-0 bottom-0 w-2"></div>
-
-          <div class="flex justify-between items-start mb-2">
-            <h3 class="font-bold text-lg text-gray-800" [class.line-through]="task.status === 'completada'">
-              {{ task.title }}
-            </h3>
-            <span [ngClass]="{
-              'bg-yellow-100 text-yellow-800': task.status === 'pendiente',
-              'bg-blue-100 text-blue-800': task.status === 'en progreso',
-              'bg-green-100 text-green-800': task.status === 'completada'
-            }" class="px-3 py-1 rounded-full text-[10px] font-bold uppercase">
-              {{ task.status }}
-            </span>
-          </div>
-
-          <p class="text-gray-500 text-sm mb-4">{{ task.description || 'Sin descripción' }}</p>
-
-          <div class="flex justify-between items-center pt-4 border-t border-gray-50">
-            <span class="text-xs text-gray-400 font-medium">📅 {{ task.dueDate || 'Sin fecha' }}</span>
-            <button (click)="deleteTask(task)" class="text-gray-300 hover:text-red-500 transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
-            </button>
-          </div>
-        </div>
-      </div>
+      <app-task-list></app-task-list>
     </div>
 
   </div>

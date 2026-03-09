@@ -14,10 +14,12 @@ export class AuthService {
   private http = inject(HttpClient);
 
 
-  private API = '/api';
+  private API = 'http://localhost:8000/api';
+
 
   login(payload: LoginPayload): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.API}/login`, payload).pipe(
+    console.log("Intentando conectar a:", `${this.API}/login_check`);
+    return this.http.post<LoginResponse>(`${this.API}/login_check`, payload).pipe(
       tap((res) => {
         if (res.token) {
           localStorage.setItem('token', res.token);
@@ -39,3 +41,5 @@ export class AuthService {
     localStorage.removeItem('token');
   }
 }
+
+

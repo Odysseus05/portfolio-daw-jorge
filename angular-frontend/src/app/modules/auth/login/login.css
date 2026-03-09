@@ -66,7 +66,7 @@ input {
   border-radius: 10px;
   outline: none;
   transition: all 0.3s;
-  box-sizing: border-box; /* Importante para que no se salga del borde */
+  box-sizing: border-box;
 }
 
 input:focus {
@@ -74,7 +74,7 @@ input:focus {
   box-shadow: 0 0 8px rgba(35, 166, 213, 0.3);
 }
 
-/* Botón con efecto de presión */
+
 button {
   width: 100%;
   padding: 14px;

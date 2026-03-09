@@ -1,0 +1,15 @@
+<div *ngIf="loading$ | async" class="text-blue-500">Cargando tareas...</div>
+
+<div *ngIf="error$ | async as error" class="text-red-500">
+  Error: {{ error }}
+</div>
+
+<ul *ngIf="tasks$ | async as tasks" class="mt-4 space-y-2">
+  <li *ngFor="let task of tasks" class="p-4 border rounded shadow-sm">
+    <h3 class="font-bold">{{ task.titulo }}</h3>
+    <p>{{ task.descripcion }}</p>
+    <span class="text-sm px-2 py-1 rounded bg-gray-100">{{ task.estado }}</span>
+  </li>
+  <li *ngIf="tasks.length === 0" class="text-gray-500">No hay tareas pendientes.</li>
+</ul>
+

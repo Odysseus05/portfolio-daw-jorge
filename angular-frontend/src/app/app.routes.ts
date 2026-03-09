@@ -3,6 +3,7 @@ import { TasksPageComponent } from './modules/tasks-page-component/tasks-page-co
 import { LoginComponent } from './modules/auth/login/login';
 import { RegisterComponent } from './modules/auth/register/register-component';
 
+
 export const routes: Routes = [
   {
     path: 'login',
@@ -14,13 +15,20 @@ export const routes: Routes = [
   },
   {
     path: 'tasks',
-    component: TasksPageComponent
-    // canActivate: [authGuard]
+    component: TasksPageComponent,
+
   },
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full'
+  },
+  {
+    path: '**',
+    redirectTo: 'login'
   }
 ];
-export default routes
+
+export default routes;
+
+

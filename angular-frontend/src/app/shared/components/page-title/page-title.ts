@@ -6,7 +6,7 @@ import { Component, Input } from '@angular/core';
   templateUrl: './page-title.html',
 })
 
-export class PageTitle {
+export class PageTitleComponent {
   @Input() title: string = '';
   @Input() subtitle?: string;
 }

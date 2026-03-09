@@ -34,6 +34,13 @@
       </ng-container>
     </button>
 
+
+    @if (errorMessage) {
+      <div class="mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
+        {{ errorMessage }}
+      </div>
+    }
+
     <div class="footer">
       <p>¿Nuevo aquí? <a [routerLink]="['/register']">Crear cuenta</a></p>
     </div>

@@ -26,50 +26,52 @@ class TaskController extends AbstractController
     #[Route('', name: 'create', methods: ['POST'])]
     public function create(Request $request): JsonResponse
     {
-        $usuarioId = $request->query->get('usuarioId');
-        $usuario = $this->entityManager->getRepository(Usuario::class)->find($usuarioId);
-        if (!$usuario) return new JsonResponse(['error' => 'Usuario no encontrado'], 404);
+        $usuario = $this->getUser();
+        if (!$usuario) {
+            return new JsonResponse(['error' => 'Usuario no identificado por JWT'], 401);
+        }
 
         $data = json_decode($request->getContent(), true);
-        $tarea = $this->tareaManager->crearTarea($data, $usuario);
 
-        return new JsonResponse(['id' => $tarea->getId(), 'status' => 'Tarea creada'], 201);
-    }
 
-    #[Route('/{id}/status', name: 'change_status', methods: ['PATCH'])]
-    public function changeStatus(int $id, Request $request): JsonResponse
-    {
-        $tarea = $this->entityManager->getRepository(Tarea::class)->find($id);
-        if (!$tarea) return new JsonResponse(['error' => 'Tarea no encontrada'], 404);
+        $payload = [
+            'titulo'      => $data['titulo'] ?? $data['title'] ?? null,
+            'descripcion' => $data['descripcion'] ?? $data['description'] ?? null,
+            'estado'      => $data['estado'] ?? 'pendiente',
+            'fechaLimite' => $data['fechaLimite'] ?? null
+        ];
 
-        $data = json_decode($request->getContent(), true);
-        $tarea->setEstado($data['estado'] ?? 'pendiente');
-        
-        $this->entityManager->flush();
+        try {
 
-        return new JsonResponse(['id' => $tarea->getId(), 'nuevo_estado' => $tarea->getEstado()]);
-    }
+            $tarea = $this->tareaManager->crear($payload, $usuario);
 
-    #[Route('/{id}', name: 'delete', methods: ['DELETE'])]
-    public function delete(int $id): JsonResponse
-    {
-        $tarea = $this->entityManager->getRepository(Tarea::class)->find($id);
-        if (!$tarea) return new JsonResponse(['error' => 'Tarea no encontrada'], 404);
-
-        $this->entityManager->remove($tarea);
-        $this->entityManager->flush();
-
-        return new JsonResponse(['status' => 'Tarea eliminada']);
+            return new JsonResponse([
+                'id' => $tarea->getId(),
+                'status' => 'Tarea creada',
+                'titulo' => $tarea->getTitulo()
+            ], 201);
+        } catch (\Exception $e) {
+            return new JsonResponse(['error' => $e->getMessage()], 400);
+        }
     }
 
     #[Route('', name: 'list', methods: ['GET'])]
-    public function list(Request $request): JsonResponse
+    public function list(): JsonResponse
     {
-        $usuarioId = $request->query->get('usuarioId');
-        $usuario = $this->entityManager->getRepository(Usuario::class)->find($usuarioId);
-        if (!$usuario) return new JsonResponse(['error' => 'Usuario no encontrado'], 404);
+        $usuario = $this->getUser();
+        if (!$usuario) {
+            return new JsonResponse(['error' => 'No autorizado'], 401);
+        }
+
 
         $tareas = $this->entityManager->getRepository(Tarea::class)->findBy(['usuario' => $usuario]);
-        return new JsonResponse(array_map(fn($t) => ['id' => $t->getId(), 'titulo' => $t->getTitulo(), 'estado' => $t->getEstado()], $tareas));
+
+        return new JsonResponse(array_map(fn($t) => [
+            'id' => $t->getId(),
+            'titulo' => $t->getTitulo(),
+            'estado' => $t->getEstado(),
+            'descripcion' => $t->getDescripcion()
+        ], $tareas));
     }
 }
+

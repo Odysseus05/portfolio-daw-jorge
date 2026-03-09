@@ -11,117 +11,79 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class TareaManager
 {
-    /**
-     * Estados permitidos; evita repetir strings mágicos por toda la aplicación.
-     */
+
     private const ESTADOS_VALIDOS = ['pendiente', 'en_progreso', 'completada'];
 
     public function __construct(
-        private readonly TareaRepository $tareaRepository,      // reutilizamos las consultas personalizadas
-        private readonly EntityManagerInterface $entityManager  // coordina los INSERT/UPDATE/DELETE
+        private readonly TareaRepository $tareaRepository,
+        private readonly EntityManagerInterface $entityManager
     ) {
     }
 
-    /**
-     * Devuelve las tareas del usuario aplicando filtros opcionales (estado y texto).
-     */
-    public function listarPorUsuario(int $usuarioId, array $filtros = []): array
-    {
-        return $this->tareaRepository->buscarPorFiltros(
-            $usuarioId,
-            $filtros['estado'] ?? null,
-            $filtros['texto'] ?? null
-        );
-    }
 
-    /**
-     * Crea una nueva tarea y la persiste en base de datos.
-     */
     public function crear(array $payload, Usuario $usuario): Tarea
     {
-        $titulo = $payload['titulo'] ?? null;           // título obligatorio
-        $estado = $payload['estado'] ?? 'pendiente';    // valor por defecto cuando no llega del cliente
+        $titulo = $payload['titulo'] ?? null;
+        $estado = $payload['estado'] ?? 'pendiente';
+
+
+        if ($estado === 'en progreso') {
+            $estado = 'en_progreso';
+        }
 
         if (!$titulo) {
             throw new BadRequestHttpException('El título es obligatorio.');
         }
 
         if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
-            throw new BadRequestHttpException('Estado no válido.');
+            throw new BadRequestHttpException("Estado no válido: $estado");
         }
 
         $tarea = (new Tarea())
             ->setTitulo($titulo)
             ->setDescripcion($payload['descripcion'] ?? null)
             ->setEstado($estado)
-            ->setFechaCreacion(new \DateTimeImmutable())
-            ->setFechaLimite(isset($payload['fechaLimite']) ? new \DateTime($payload['fechaLimite']) : null)
-            ->setUsuario($usuario); // asociamos la tarea al dueño
+           // ->setFechaCreacion(new \DateTimeImmutable())
+            ->setUsuario($usuario);
 
-        $this->entityManager->persist($tarea); // prepara el INSERT
-        $this->entityManager->flush();         // ejecuta la consulta en la base de datos
-
-        return $tarea;
-    }
-
-    /**
-     * Actualiza los datos principales de una tarea existente.
-     */
-    public function actualizar(Tarea $tarea, array $payload): Tarea
-    {
-        if (isset($payload['titulo']) && $payload['titulo'] === '') {
-            throw new BadRequestHttpException('El título no puede quedar vacío.');
-        }
-
-        if (isset($payload['estado']) && !in_array($payload['estado'], self::ESTADOS_VALIDOS, true)) {
-            throw new BadRequestHttpException('Estado no válido.');
-        }
-
-        $tarea
-            ->setTitulo($payload['titulo'] ?? $tarea->getTitulo())
-            ->setDescripcion($payload['descripcion'] ?? $tarea->getDescripcion())
-            ->setEstado($payload['estado'] ?? $tarea->getEstado())
-            ->setFechaLimite(isset($payload['fechaLimite']) ? new \DateTime($payload['fechaLimite']) : $tarea->getFechaLimite());
-
-        $this->entityManager->flush(); // sincroniza los cambios mediante UPDATE
-
-        return $tarea;
-    }
-
-    /**
-     * Cambia únicamente el estado de la tarea.
-     */
-    public function cambiarEstado(Tarea $tarea, string $estado): Tarea
-    {
-        if (!in_array($estado, self::ESTADOS_VALIDOS, true)) {
-            throw new BadRequestHttpException('Estado no válido.');
-        }
-
-        $tarea->setEstado($estado);
+        $this->entityManager->persist($tarea);
         $this->entityManager->flush();
 
         return $tarea;
     }
 
-    /**
-     * Elimina la tarea de la base de datos.
-     */
+
+    public function listarPorUsuario(Usuario $usuario): array
+    {
+        return $this->tareaRepository->findBy(['usuario' => $usuario]);
+    }
+
+
+    public function actualizar(Tarea $tarea, array $payload): Tarea
+    {
+        if (isset($payload['titulo']) && empty($payload['titulo'])) {
+            throw new BadRequestHttpException('El título no puede estar vacío.');
+        }
+
+        $tarea->setTitulo($payload['titulo'] ?? $tarea->getTitulo());
+        $tarea->setDescripcion($payload['descripcion'] ?? $tarea->getDescripcion());
+
+        if (isset($payload['estado'])) {
+            $estado = $payload['estado'] === 'en progreso' ? 'en_progreso' : $payload['estado'];
+            if (in_array($estado, self::ESTADOS_VALIDOS, true)) {
+                $tarea->setEstado($estado);
+            }
+        }
+
+        $this->entityManager->flush();
+
+        return $tarea;
+    }
+
+
     public function eliminar(Tarea $tarea): void
     {
         $this->entityManager->remove($tarea);
         $this->entityManager->flush();
     }
-
-    /**
-     * Garantiza que la tarea existe y pertenece al usuario que hace la petición.
-     */
-    public function aseguraPerteneceAUsuario(?Tarea $tarea, int $usuarioId): Tarea
-    {
-        if (!$tarea || $tarea->getUsuario()?->getId() !== $usuarioId) {
-            throw new NotFoundHttpException('Tarea no encontrada para este usuario.');
-        }
-
-        return $tarea;
-    }
 }
-

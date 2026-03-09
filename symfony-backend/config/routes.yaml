@@ -4,5 +4,5 @@ controllers:
         namespace: App\Controller
     type: attribute
 
-api_auth_login:
-    path: /api/login
+api_auth_check:
+    path: /api/login_check

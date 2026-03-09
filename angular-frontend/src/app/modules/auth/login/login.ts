@@ -1,7 +1,10 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
+
+import { AuthService } from '@shared/services/auth-service';
+
 
 @Component({
   selector: 'app-login',
@@ -11,13 +14,13 @@ import { RouterLink, Router } from '@angular/router';
   styleUrls: ['./login.css']
 })
 export class LoginComponent implements OnInit {
+  private fb = inject(FormBuilder);
+  private router = inject(Router);
+  private authService = inject(AuthService);
+
   form!: FormGroup;
   loading: boolean = false;
-
-  constructor(
-    private fb: FormBuilder,
-    private router: Router
-  ) {}
+  errorMessage: string | null = null;
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -29,12 +32,20 @@ export class LoginComponent implements OnInit {
   onSubmit(): void {
     if (this.form.valid) {
       this.loading = true;
+      this.errorMessage = null;
 
-      setTimeout(() => {
-        this.loading = false;
-        this.router.navigate(['/tasks']);
-      }, 2000);
-
+      this.authService.login(this.form.value).subscribe({
+        next: (res: any) => {
+          this.loading = false;
+          console.log('Login OK');
+          this.router.navigate(['/tasks']);
+        },
+        error: (err: any) => {
+          this.loading = false;
+          this.errorMessage = 'Email o contraseña incorrectos';
+          console.error('Error capturado:', err);
+        }
+      });
     } else {
       this.form.markAllAsTouched();
     }
