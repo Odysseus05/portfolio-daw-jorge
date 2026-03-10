@@ -79,7 +79,6 @@
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/exporter" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/global-state" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/lines-of-code" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-enumerator" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-reflector" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/recursion-context" />
@@ -164,6 +163,7 @@
       <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/twig" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/webmozart/assert" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/nelmio/cors-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/lexik/jwt-authentication-bundle" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/data-fixtures" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-fixtures-bundle" />

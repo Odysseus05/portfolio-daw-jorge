@@ -1,37 +1,50 @@
-<div class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-blue-50 to-indigo-200 p-4 md:p-12">
+<div class="min-h-screen bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-slate-100 via-blue-50 to-indigo-200 p-4 md:p-12 relative overflow-hidden">
+  <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-300/10 to-indigo-300/10 rounded-full blur-3xl -z-10"></div>
+  <div class="absolute bottom-0 left-0 w-80 h-80 bg-gradient-to-tr from-indigo-300/10 to-blue-300/10 rounded-full blur-3xl -z-10"></div>
+
   <div class="max-w-5xl mx-auto">
 
-    <div class="flex justify-between items-center mb-8">
+    <div class="flex justify-between items-center mb-8 animate-fade-in">
       <app-back-to-landing-button></app-back-to-landing-button>
-      <span class="px-4 py-1.5 bg-white/50 backdrop-blur-sm border border-white/50 rounded-full text-xs font-bold text-indigo-600 uppercase shadow-sm">v2.0 Beta</span>
+      <span class="px-4 py-1.5 bg-gradient-to-r from-indigo-400/80 to-blue-400/80 backdrop-blur-md border border-white/30 rounded-full text-xs font-bold text-white uppercase shadow-lg hover:shadow-xl transition-shadow duration-300">v2.0 Beta</span>
     </div>
 
-    <header class="text-center mb-12">
+    <header class="text-center mb-12 animate-fade-in" style="animation-delay: 0.1s;">
       <app-page-title title="Gestor de Tareas"></app-page-title>
     </header>
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
-      <div class="bg-white/60 backdrop-blur-xl p-5 rounded-3xl border border-white shadow-sm">
-        <span class="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-1">Total</span>
-        <p class="text-4xl font-black text-slate-800">{{ totalTasks }}</p>
+      <div class="group bg-white/70 hover:bg-white/90 backdrop-blur-xl p-6 rounded-2xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 animate-slide-up" style="animation-delay: 0.2s;">
+        <span class="text-[10px] font-bold text-blue-500 uppercase tracking-widest block mb-2">Total</span>
+        <p class="text-4xl font-black bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent group-hover:from-blue-700 group-hover:to-indigo-700 transition-all">{{ totalTasks }}</p>
       </div>
-      <div class="bg-white/60 backdrop-blur-xl p-5 rounded-3xl border border-white shadow-sm">
-        <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-1">Hechas</span>
-        <p class="text-4xl font-black text-slate-800">{{ completedTasks }}</p>
+      <div class="group bg-white/70 hover:bg-white/90 backdrop-blur-xl p-6 rounded-2xl border border-white/50 shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105 animate-slide-up" style="animation-delay: 0.3s;">
+        <span class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest block mb-2">Hechas</span>
+        <p class="text-4xl font-black bg-gradient-to-r from-emerald-600 to-green-600 bg-clip-text text-transparent group-hover:from-emerald-700 group-hover:to-green-700 transition-all">{{ completedTasks }}</p>
       </div>
     </div>
 
-    <div class="bg-white/80 backdrop-blur-2xl p-8 rounded-[2rem] shadow-2xl border border-white/20 mb-16">
-      <h2 class="text-xl font-bold mb-6 text-slate-800">＋ Crear Nueva Tarea</h2>
+    <div class="group bg-white/85 hover:bg-white/95 backdrop-blur-2xl p-8 rounded-3xl shadow-2xl border border-white/30 mb-16 transition-all duration-300 hover:shadow-3xl hover:border-white/50 animate-slide-up" style="animation-delay: 0.4s;">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-1 h-6 bg-gradient-to-b from-blue-500 to-indigo-600 rounded-full"></div>
+        <h2 class="text-2xl font-bold text-slate-800">Crear Nueva Tarea</h2>
+      </div>
       <app-tasks-form-component (submitted)="onTaskSubmitted($any($event))"></app-tasks-form-component>
     </div>
 
     <div class="space-y-8">
-      <h2 class="text-3xl font-black text-slate-900 tracking-tight">Mis Tareas</h2>
+      <div class="flex items-center gap-3 animate-fade-in" style="animation-delay: 0.5s;">
+        <div class="w-1.5 h-8 bg-gradient-to-b from-slate-800 to-slate-600 rounded-full"></div>
+        <h2 class="text-3xl font-black text-slate-900 tracking-tight">Mis Tareas</h2>
+      </div>
 
-      <app-task-filters (filtersChanged)="onFiltersApply($event)"></app-task-filters>
+      <div class="animate-slide-up" style="animation-delay: 0.6s;">
+        <app-task-filters (filtersChanged)="onFiltersApply($event)"></app-task-filters>
+      </div>
 
-      <app-task-list></app-task-list>
+      <div class="animate-slide-up" style="animation-delay: 0.7s;">
+        <app-task-list></app-task-list>
+      </div>
     </div>
 
   </div>

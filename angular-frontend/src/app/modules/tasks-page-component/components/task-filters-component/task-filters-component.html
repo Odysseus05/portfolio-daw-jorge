@@ -1,57 +1,68 @@
-<section class="mb-12 p-6 bg-white/50 backdrop-blur-md rounded-3xl border border-white shadow-sm">
-  <form [formGroup]="filterForm" class="grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
+<section class="mb-12 p-8 bg-white/85 hover:bg-white/95 backdrop-blur-xl rounded-3xl border border-white/50 shadow-xl hover:shadow-2xl transition-all duration-300 animate-slide-up">
+  <div class="flex items-center gap-3 mb-8">
+    <svg class="w-6 h-6 text-indigo-600" fill="currentColor" viewBox="0 0 20 20">
+      <path d="M3 3a1 1 0 011-1h12a1 1 0 011 1v2h2a1 1 0 010 2v1a1 1 0 01-1 1H5a1 1 0 01-1-1V6H3a1 1 0 01-1-1V3z"></path>
+      <path fill-rule="evenodd" d="M3 8h14v7a2 2 0 01-2 2H5a2 2 0 01-2-2V8zm4 3a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"></path>
+    </svg>
+    <h3 class="text-lg font-bold text-slate-800">Filtrar Tareas</h3>
+  </div>
 
-    <div class="md:col-span-2">
-      <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Buscar tareas</label>
-      <div class="relative">
-        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">🔍</span>
-        <input
-          type="text"
-          formControlName="texto"
-          placeholder="Título o descripción..."
-          class="w-full pl-10 rounded-xl border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-all"
-        />
+  <form (ngSubmit)="onApply()" [formGroup]="filterForm" class="space-y-6">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div class="md:col-span-2 group">
+        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">Buscar</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-400 text-lg">🔍</span>
+          <input type="text" formControlName="texto" placeholder="Título o descripción" class="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-slate-200 bg-white/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-300 placeholder-slate-400 font-medium shadow-sm hover:shadow-md hover:border-indigo-300" />
+        </div>
+      </div>
+
+      <div class="group">
+        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">Estado</label>
+        <select formControlName="estado" class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-white/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-300 shadow-sm hover:shadow-md hover:border-indigo-300 font-medium cursor-pointer">
+          <option value="">Todos</option>
+          <option value="pendiente">Pendiente</option>
+          <option value="en progreso">En progreso</option>
+          <option value="completada">Completada</option>
+        </select>
+      </div>
+
+      <div class="group flex items-end pb-0.5">
+        <label class="inline-flex items-center gap-3 cursor-pointer px-4 py-3 rounded-xl border-2 border-slate-200 bg-white/60 hover:bg-white hover:border-indigo-300 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-200 transition-all duration-300 shadow-sm hover:shadow-md w-full">
+          <input type="checkbox" formControlName="mostrarSoloPendientes" class="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer transition-all" />
+          <span class="text-sm font-semibold text-slate-600 group-hover:text-indigo-600 transition-colors">Solo pendientes</span>
+        </label>
       </div>
     </div>
 
-    <div>
-      <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Estado</label>
-      <select
-        formControlName="estado"
-        class="w-full rounded-xl border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 transition-all"
-      >
-        <option value="">Todos los estados</option>
-        <option value="pendiente">Pendiente</option>
-        <option value="en progreso">En progreso</option>
-        <option value="completada">Completada</option>
-      </select>
-    </div>
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-4">
+      <div class="group">
+        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">Desde</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-400 text-sm">📅</span>
+          <input type="date" formControlName="fechaDesde" class="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-slate-200 bg-white/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-300 shadow-sm hover:shadow-md hover:border-indigo-300 font-medium" />
+        </div>
+      </div>
 
-    <div class="flex items-center h-11">
-      <label class="inline-flex items-center gap-3 cursor-pointer group">
-        <input type="checkbox" formControlName="mostrarSoloPendientes"
-               class="w-5 h-5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 transition-all" />
-        <span class="text-sm font-semibold text-slate-600 group-hover:text-indigo-600">Solo pendientes</span>
-      </label>
-    </div>
+      <div class="group">
+        <label class="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-2.5">Hasta</label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-indigo-400 text-sm">📅</span>
+          <input type="date" formControlName="fechaHasta" class="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-slate-200 bg-white/60 focus:bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 transition-all duration-300 shadow-sm hover:shadow-md hover:border-indigo-300 font-medium" />
+        </div>
+      </div>
 
-    <div>
-      <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Desde</label>
-      <input type="date" formControlName="fechaDesde"
-             class="w-full rounded-xl border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
-    </div>
-
-    <div>
-      <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2 ml-1">Hasta</label>
-      <input type="date" formControlName="fechaHasta"
-             class="w-full rounded-xl border-slate-200 bg-white/80 shadow-sm focus:border-indigo-500 focus:ring-indigo-500" />
-    </div>
-
-    <div class="md:col-span-2 flex gap-3">
-      <button type="button" (click)="onReset()"
-              class="px-6 py-2.5 text-sm font-bold text-slate-500 hover:text-red-500 transition-colors uppercase tracking-widest">
-        Limpiar Filtros
-      </button>
+      <div class="md:col-span-2 flex items-end gap-3">
+        <button type="submit" class="flex-1 h-11 rounded-xl bg-gradient-to-r from-indigo-500 to-blue-600 hover:from-indigo-600 hover:to-blue-700 px-5 text-sm font-bold text-white uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95">Aplicar filtros</button>
+        <button type="button" (click)="onReset()" class="group flex-1 h-11 rounded-xl border-2 border-slate-200 hover:border-red-300 bg-white/60 hover:bg-red-50 px-5 text-sm font-bold text-slate-600 hover:text-red-600 uppercase tracking-widest transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105 active:scale-95">
+          <span class="inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180 duration-300" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M4 2a1 1 0 011 1v2.101a7.002 7.002 0 1119.414 5.414 1 1 0 11-1.414-1.414A5.002 5.002 0 104.659 7.1H7a1 1 0 010 2H4a1 1 0 01-1-1V3a1 1 0 011-1z" clip-rule="evenodd"></path>
+            </svg>
+            Limpiar
+          </span>
+        </button>
+      </div>
     </div>
 
   </form>

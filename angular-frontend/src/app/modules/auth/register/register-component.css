@@ -1,0 +1,84 @@
+@keyframes animated-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(20deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes float-reverse {
+  0% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(30px) rotate(-20deg); }
+  100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.animated-text-gradient {
+  background: linear-gradient(-45deg, #2563eb, #10b981, #3b82f6, #22c55e);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: animated-gradient 6s ease-in-out infinite;
+  display: inline-block;
+}
+
+.animated-bg-gradient {
+  background: linear-gradient(-45deg, #e0f2fe, #dcfce7, #bae6fd, #bbf7d0);
+  background-size: 400% 400%;
+  animation: animated-gradient 15s ease infinite;
+}
+
+.btn-animated {
+  background: linear-gradient(-45deg, #2563eb, #10b981, #3b82f6, #22c55e);
+  background-size: 300% 300%;
+  animation: animated-gradient 3s ease infinite;
+  color: white;
+  border: none;
+}
+
+.mesh-gradient-bg {
+  background-color: #f0f9ff;
+  background-image:
+    radial-gradient(at 20% 20%, #dbeafe 0px, transparent 50%),
+    radial-gradient(at 80% 10%, #dcfce7 0px, transparent 50%),
+    radial-gradient(at 10% 90%, #bfdbfe 0px, transparent 50%),
+    radial-gradient(at 75% 80%, #bbf7d0 0px, transparent 50%);
+}
+
+/* Estilos para las formas flotantes */
+.floating-shape {
+  position: absolute;
+  filter: blur(20px);
+  z-index: 0;
+}
+.shape1 {
+  width: 150px;
+  height: 150px;
+  top: 10%;
+  left: 10%;
+  background: rgba(59, 130, 246, 0.3); /* blue-500 */
+  border-radius: 50%;
+  animation: float 12s ease-in-out infinite;
+}
+.shape2 {
+  width: 200px;
+  height: 200px;
+  bottom: 5%;
+  right: 15%;
+  background: rgba(16, 185, 129, 0.3); /* green-500 */
+  border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+  animation: float-reverse 15s ease-in-out infinite;
+}
+.shape3 {
+  width: 120px;
+  height: 120px;
+  top: 20%;
+  right: 5%;
+  background: rgba(34, 211, 238, 0.2); /* cyan-400 */
+  border-radius: 50%;
+  animation: float 10s ease-in-out infinite alternate;
+}

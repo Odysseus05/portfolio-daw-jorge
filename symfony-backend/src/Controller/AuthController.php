@@ -39,12 +39,13 @@ final class AuthController extends AbstractController
         $this->entityManager->persist($usuario);
         $this->entityManager->flush();
 
-        try {
+        /*try {
 
             $this->notificacionUsuario->enviarBienvenida($usuario);
         } catch (\Throwable $exception) {
 
         }
+        */
 
         return $this->json([
             'user' => $usuario->getUserIdentifier(),

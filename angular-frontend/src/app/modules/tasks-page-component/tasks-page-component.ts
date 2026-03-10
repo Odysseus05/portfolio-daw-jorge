@@ -7,6 +7,7 @@ import { TaskListComponent } from './components/task-list-component/task-list-co
 import { TaskFiltersComponent } from './components/task-filters-component/task-filters-component';
 import { TaskApiService } from '@features/tasks/data/task-api.service';
 import { TaskPayload, TaskFilters } from '@shared/interfaces/tasks';
+import { ToastService } from '@shared/services/toast.service';
 
 @Component({
   selector: 'app-tasks-page',
@@ -20,11 +21,15 @@ import { TaskPayload, TaskFilters } from '@shared/interfaces/tasks';
     TaskFiltersComponent
   ],
   templateUrl: './tasks-page-component.html',
+  styleUrls: ['./tasks-page-component.css'],
 })
 export class TasksPageComponent {
   @ViewChild(TaskListComponent) list?: TaskListComponent;
 
-  constructor(private readonly api: TaskApiService) {}
+  constructor(
+    private readonly api: TaskApiService,
+    private readonly toast: ToastService
+  ) {}
 
   get totalTasks(): number {
     return (this.list as any)?.tasksSubject?.value?.length || 0;
@@ -39,8 +44,14 @@ export class TasksPageComponent {
     this.api.createTask(payload).subscribe({
       next: () => {
         this.list?.loadTasks();
+        this.toast.success('Tarea creada correctamente');
+        this.list?.loadTasks();
       },
-      error: (err: any) => console.error('Error al crear tarea:', err)
+      error: (err: any) => {
+
+        this.toast.error('No se pudo guardar la tarea');
+        console.error('Error al crear tarea:', err);
+      }
     });
   }
 

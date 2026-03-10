@@ -10,6 +10,7 @@ import { Task, TaskFilters } from '@shared/interfaces/tasks';
   standalone: true,
   imports: [CommonModule],
   templateUrl: './task-list-component.html',
+  styleUrls: ['./task-list-component.css'],
 })
 export class TaskListComponent implements OnInit {
 
@@ -20,7 +21,7 @@ export class TaskListComponent implements OnInit {
   private tasksSubject = new BehaviorSubject<Task[]>([]);
   tasks$ = this.tasksSubject.asObservable();
 
-  // Getter para acceder al valor actual de las tareas de forma síncrona
+
   get tasks(): Task[] {
     return this.tasksSubject.getValue();
   }
@@ -48,5 +49,18 @@ export class TaskListComponent implements OnInit {
 
   getCompletedCount(): number {
     return this.tasks.filter(t => t.estado === 'completada').length;
+  }
+
+  getInProgressCount(): number {
+    return this.tasks.filter(t => t.estado === 'en_progreso').length;
+  }
+
+  getPendingCount(): number {
+    return this.tasks.filter(t => t.estado === 'pendiente').length;
+  }
+
+  getCompletionPercentage(): number {
+    if (this.tasks.length === 0) return 0;
+    return Math.round((this.getCompletedCount() / this.tasks.length) * 100);
   }
 }

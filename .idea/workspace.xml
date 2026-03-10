@@ -4,38 +4,37 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/features/tasks/data/task-api.service.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/interfaces/tasks.ts" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/symfony-backend/src/DataFixtures/AppFixtures.php" afterDir="false" />
+    <list default="true" id="91699189-6267-4e9d-8ff5-ffbc097b6fc1" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register-component.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/toast-container/toast-container.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/toast-container/toast-container.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/services/toast.service.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/cesur-dual-repository.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/php.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/php.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/proxy.conf.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/proxy.conf.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.routes.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/landing-page-component/landing-page-component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/landing-page-component/landing-page-component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/app.component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register-component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register-component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register-component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/auth/register/register-component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-list-component/task-list-component.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.css" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.html" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/tasks-page-component.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/page-title/page-title.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/components/page-title/page-title.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/src/app/shared/services/auth-service.ts" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/src/app/shared/services/auth-service.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/angular-frontend/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/angular-frontend/tsconfig.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/.env" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/.env" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/composer.json" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/composer.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/composer.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/composer.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/bundles.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/bundles.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/nelmio_cors.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/nelmio_cors.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/packages/security.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/config/routes.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/TaskController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/TaskController.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Service/TareaManager.php" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/symfony-backend/symfony.lock" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/symfony.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225080548.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225081522.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260225084009.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260226132132.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/migrations/Version20260227114559.php" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/symfony-backend/src/Controller/AuthController.php" beforeDir="false" afterPath="$PROJECT_DIR$/symfony-backend/src/Controller/AuthController.php" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -51,18 +50,16 @@
     <pharConfigPath>$PROJECT_DIR$/composer.json</pharConfigPath>
     <execution />
   </component>
+  <component name="CopilotPersistence">
+    <persistenceIdMap>
+      <entry key="_/home/jorge/cesur-dual-repository" value="3AhHMmYCw3E5dygAWz5qEz0eYcr" />
+    </persistenceIdMap>
+  </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="1854" />
+    <option name="cachedIndexableFilesCount" value="1188" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
-  </component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="file://$PROJECT_DIR$/angular-frontend/src/app/modules/auth/login/login.ts" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/angular-frontend/src/app/modules/tasks-page-component/components/task-filters-component/task-filters-component.ts" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/angular-frontend/src/app/shared/services/auth-service.ts" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/symfony-backend/config/packages/nelmio_cors.yaml" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/symfony-backend/src/Entity/Usuario.php" root0="FORCE_HIGHLIGHTING" root1="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
@@ -132,7 +129,6 @@
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/exporter" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/global-state" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/lines-of-code" />
-      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-enumerator" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/object-reflector" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/sebastian/recursion-context" />
@@ -217,18 +213,17 @@
       <path value="$PROJECT_DIR$/symfony-backend/vendor/twig/twig" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/webmozart/assert" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/nelmio/cors-bundle" />
+      <path value="$PROJECT_DIR$/symfony-backend/vendor/lcobucci/jwt" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/lexik/jwt-authentication-bundle" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/data-fixtures" />
       <path value="$PROJECT_DIR$/symfony-backend/vendor/doctrine/doctrine-fixtures-bundle" />
     </include_path>
   </component>
-  <component name="ProblemsViewState">
-    <option name="selectedTabId" value="CurrentFile" />
-  </component>
   <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 2
 }</component>
-  <component name="ProjectId" id="3A6bnacMDZMWNj4VD94PVv1a0xy" />
+  <component name="ProjectId" id="3AhHMmYCw3E5dygAWz5qEz0eYcr" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -240,30 +235,19 @@
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHELLCHECK.PATH": "/home/jorge/.local/share/JetBrains/PhpStorm2025.3/Shell Script/shellcheck",
-    "com.google.cloudcode.ide_session_index": "20260306_0006",
-    "git-widget-placeholder": "ejercicio-3.5",
+    "com.google.cloudcode.ide_session_index": "20260309_0003",
+    "git-widget-placeholder": "ejercicio-3.6",
     "last_opened_file_path": "/home/jorge/cesur-dual-repository",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "ml.llm.AcpAgentsConfigurable",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
     "ts.external.directory.path": "/home/jorge/cesur-dual-repository/angular-frontend/node_modules/typescript/lib",
     "vue.rearranger.settings.migration": "true"
-  },
-  "keyToStringList": {
-    "com.intellij.ide.scratch.ScratchImplUtil$2/New Scratch File": [
-      "TEXT"
-    ]
   }
 }]]></component>
-  <component name="RunAnythingCache">
-    <option name="myCommands">
-      <command value="templateUrl: './app.component.html'" />
-    </option>
-  </component>
   <component name="RunManager">
     <configuration name="Main" type="PHPUnitRunConfigurationType" factoryName="PHPUnit">
       <TestRunner configuration_file="$PROJECT_DIR$/symfony-backend/phpunit.xml.dist" scope="XML" use_alternative_configuration_file="true" />
@@ -280,64 +264,32 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="15eb7537-f54f-4f7a-95a7-ef8fd3916c7c" name="Changes" comment="" />
-      <created>1771916135032</created>
+      <changelist id="91699189-6267-4e9d-8ff5-ffbc097b6fc1" name="Changes" comment="" />
+      <created>1773037838485</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1771916135032</updated>
-      <workItem from="1771916136198" duration="10586000" />
-      <workItem from="1772000683463" duration="12242000" />
-      <workItem from="1772089033378" duration="6047000" />
-      <workItem from="1772095366634" duration="1260000" />
-      <workItem from="1772096659643" duration="1875000" />
-      <workItem from="1772098568563" duration="974000" />
-      <workItem from="1772099569163" duration="1122000" />
-      <workItem from="1772101274322" duration="4185000" />
-      <workItem from="1772109274297" duration="36000" />
-      <workItem from="1772109375508" duration="6586000" />
-      <workItem from="1772179543447" duration="15000" />
-      <workItem from="1772179585545" duration="17128000" />
-      <workItem from="1772355058757" duration="10628000" />
-      <workItem from="1772432073011" duration="1094000" />
-      <workItem from="1772435884616" duration="8840000" />
-      <workItem from="1772518869742" duration="7690000" />
-      <workItem from="1772528664019" duration="763000" />
-      <workItem from="1772529464401" duration="5418000" />
-      <workItem from="1772534952450" duration="1033000" />
-      <workItem from="1772536350588" duration="9163000" />
-      <workItem from="1772550489238" duration="1703000" />
-      <workItem from="1772552278015" duration="6528000" />
-      <workItem from="1772605007550" duration="4280000" />
-      <workItem from="1772609334222" duration="13358000" />
-      <workItem from="1772691196114" duration="4524000" />
-      <workItem from="1772695794630" duration="5044000" />
-      <workItem from="1772702439436" duration="1026000" />
-      <workItem from="1772703965831" duration="162000" />
-      <workItem from="1772704162035" duration="12922000" />
-      <workItem from="1772778799988" duration="10330000" />
-      <workItem from="1772791869926" duration="2100000" />
-      <workItem from="1772796462045" duration="503000" />
-      <workItem from="1772797030100" duration="5507000" />
-      <workItem from="1772803990996" duration="6262000" />
+      <updated>1773037838485</updated>
+      <workItem from="1773037840787" duration="66000" />
+      <workItem from="1773037909448" duration="97000" />
+      <workItem from="1773038034716" duration="1305000" />
+      <workItem from="1773039392534" duration="12287000" />
+      <workItem from="1773053566259" duration="3580000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="Vcs.Log.Tabs.Properties">
-    <option name="TAB_STATES">
-      <map>
-        <entry key="MAIN">
-          <value>
-            <State />
-          </value>
-        </entry>
-      </map>
-    </option>
-  </component>
   <component name="XSLT-Support.FileAssociations.UIState">
     <expand />
     <select />
+  </component>
+  <component name="github-copilot-workspace">
+    <instructionFileLocations>
+      <option value=".github/instructions" />
+    </instructionFileLocations>
+    <promptFileLocations>
+      <option value=".github/prompts" />
+    </promptFileLocations>
   </component>
 </project>

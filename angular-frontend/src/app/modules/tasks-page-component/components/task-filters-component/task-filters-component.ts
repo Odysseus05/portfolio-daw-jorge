@@ -8,7 +8,8 @@ import { TaskFilters } from '@shared/interfaces/tasks';
   selector: 'app-task-filters',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './task-filters-component.html'
+  templateUrl: './task-filters-component.html',
+  styleUrls: ['./task-filters-component.css']
 })
 export class TaskFiltersComponent implements OnInit {
   private fb = inject(FormBuilder);
@@ -44,5 +45,16 @@ export class TaskFiltersComponent implements OnInit {
 
   onReset(): void {
     this.filterForm.reset({ texto: '', estado: '', mostrarSoloPendientes: false });
+  }
+
+  onApply(): void {
+    const v = this.filterForm.value;
+    const filters: TaskFilters = {
+      q: v.texto?.trim() || undefined,
+      estado: v.mostrarSoloPendientes ? 'pendiente' : (v.estado || undefined),
+      fechaDesde: v.fechaDesde || undefined,
+      fechaHasta: v.fechaHasta || undefined
+    };
+    this.filtersChanged.emit(filters);
   }
 }
