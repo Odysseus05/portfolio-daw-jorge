@@ -35,17 +35,8 @@ final class AuthController extends AbstractController
 
         $usuario->setPassword($this->passwordHasher->hashPassword($usuario, $payload['password']));
 
-
         $this->entityManager->persist($usuario);
         $this->entityManager->flush();
-
-        /*try {
-
-            $this->notificacionUsuario->enviarBienvenida($usuario);
-        } catch (\Throwable $exception) {
-
-        }
-        */
 
         return $this->json([
             'user' => $usuario->getUserIdentifier(),
@@ -53,10 +44,11 @@ final class AuthController extends AbstractController
         ], 201);
     }
 
-    #[Route('/api/login', name: 'api_auth_login', methods: ['POST'])]
-    public function login(): void
+
+    #[Route('/api/login_check', name: 'api_auth_login', methods: ['POST'])]
+    public function login(): JsonResponse
     {
-        throw new \LogicException('El login JWT lo gestiona Lexik.');
+        return $this->json(['error' => 'Endpoint no disponible'], 500);
     }
 
     #[Route('/api/me', name: 'api_auth_me', methods: ['GET'])]
@@ -67,6 +59,44 @@ final class AuthController extends AbstractController
             'id' => $usuario?->getId(),
             'email' => $usuario?->getUserIdentifier(),
             'roles' => $usuario?->getRoles(),
+            'displayName' => $usuario?->getDisplayName(),
+            'avatarUrl' => $usuario?->getAvatarUrl(),
+            'avatarColor' => $usuario?->getAvatarColor(),
+            'highContrast' => $usuario?->isHighContrast(),
+        ]);
+    }
+
+    #[Route('/api/me/preferences', name: 'api_auth_preferences', methods: ['PATCH'])]
+    public function updatePreferences(Request $request): JsonResponse
+    {
+        $usuario = $this->getUser();
+        if (!$usuario instanceof Usuario) {
+            return $this->json(['message' => 'No autorizado'], 401);
+        }
+
+        $payload = json_decode($request->getContent(), true) ?? [];
+
+        if (array_key_exists('displayName', $payload)) {
+            $usuario->setDisplayName($payload['displayName'] ?: null);
+        }
+        if (array_key_exists('avatarUrl', $payload)) {
+            $usuario->setAvatarUrl($payload['avatarUrl'] ?: null);
+        }
+        if (array_key_exists('avatarColor', $payload)) {
+            $usuario->setAvatarColor($payload['avatarColor'] ?: null);
+        }
+        if (array_key_exists('highContrast', $payload)) {
+            $usuario->setHighContrast((bool) $payload['highContrast']);
+        }
+
+        $this->entityManager->persist($usuario);
+        $this->entityManager->flush();
+
+        return $this->json([
+            'displayName' => $usuario->getDisplayName(),
+            'avatarUrl' => $usuario->getAvatarUrl(),
+            'avatarColor' => $usuario->getAvatarColor(),
+            'highContrast' => $usuario->isHighContrast(),
         ]);
     }
 }

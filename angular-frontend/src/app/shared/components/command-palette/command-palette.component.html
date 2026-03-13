@@ -1,0 +1,33 @@
+<div *ngIf="isOpen()" class="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
+  <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" (click)="onClose()"></div>
+
+  <div class="relative w-full max-w-lg transform rounded-xl bg-white dark:bg-gray-800 shadow-2xl transition-all"
+       role="dialog" aria-modal="true">
+
+    <div class="relative">
+      <input type="text"
+             #searchInput
+             (input)="onSearch($event)"
+             placeholder="Escribe un comando o busca..."
+             class="w-full bg-transparent px-4 py-4 text-lg text-gray-800 dark:text-gray-200 border-b border-gray-200 dark:border-gray-700 focus:outline-none">
+    </div>
+
+    <div class="p-2 max-h-96 overflow-y-auto">
+      <ul *ngIf="filteredCommands().length > 0; else noResults">
+        <li *ngFor="let cmd of filteredCommands()"
+            (click)="execute(cmd)"
+            class="flex items-center justify-between p-3 rounded-lg cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">
+          <div class="flex items-center space-x-3">
+            <span class="text-xl">{{ cmd.icon }}</span>
+            <span class="text-gray-700 dark:text-gray-300">{{ cmd.label }}</span>
+          </div>
+        </li>
+      </ul>
+      <ng-template #noResults>
+        <div class="p-8 text-center text-gray-500">
+          <p>No se encontraron resultados.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

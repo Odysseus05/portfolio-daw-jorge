@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, EventEmitter, Output } from "@angular/core";
+import { Component, OnInit, inject, EventEmitter, Output, Input } from "@angular/core";
 import { CommonModule } from "@angular/common";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 
@@ -11,6 +11,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angula
 export class TaskFormComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   @Output() submitted = new EventEmitter<any>();
+  @Input() submitting = false;
   form!: FormGroup;
 
   ngOnInit(): void {
@@ -23,6 +24,9 @@ export class TaskFormComponent implements OnInit {
   }
 
   onSubmit(): void {
+    if (this.submitting) {
+      return;
+    }
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -31,4 +35,3 @@ export class TaskFormComponent implements OnInit {
     this.form.reset({ estado: 'pendiente' });
   }
 }
-// Pequeño cambio para forzar la re-evaluación del IDE

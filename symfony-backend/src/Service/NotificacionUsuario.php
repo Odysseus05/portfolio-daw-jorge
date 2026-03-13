@@ -20,7 +20,8 @@ class NotificacionUsuario
         private readonly Environment $twig,
         private readonly ?LoggerInterface $logger = null,
         private readonly string $fromEmail = 'tucorreoprueba@todo-app.local',
-        private readonly string $fromName = 'To-Do App'
+        private readonly string $fromName = 'To-Do App',
+        private readonly string $frontendUrl = 'http://localhost:4200'
     ) {
     }
 
@@ -28,6 +29,7 @@ class NotificacionUsuario
     {
         $context = [
             'usuario' => $usuario,
+            'frontend_url' => $this->frontendUrl,
         ];
 
         return $this->enviarCorreo(
@@ -43,6 +45,7 @@ class NotificacionUsuario
         $context = [
             'usuario' => $usuario,
             'passwordTemporal' => $passwordTemporal,
+            'frontend_url' => $this->frontendUrl,
         ];
 
         return $this->enviarCorreo(

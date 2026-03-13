@@ -38,8 +38,7 @@ class Tarea
     public function setEstado(string $estado): self { $this->estado = $estado; return $this; }
     public function getFechaLimite(): ?\DateTimeInterface { return $this->fechaLimite; }
     public function setFechaLimite(?\DateTimeInterface $fechaLimite): self { $this->fechaLimite = $fechaLimite; return $this; }
-    
-    // Este es el método que te faltaba y causaba el error 500
+
     public function getUsuario(): ?Usuario { return $this->usuario; }
     public function setUsuario(?Usuario $usuario): self { $this->usuario = $usuario; return $this; }
 }

@@ -19,9 +19,34 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         <article
           *ngFor="let t of tasks"
-          class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm"
+          class="rounded-lg border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow"
         >
-          <h3 class="text-lg font-semibold text-slate-900">{{ t.titulo }}</h3>
+          <div class="flex justify-between items-start mb-4">
+            <h3 class="text-lg font-semibold text-slate-900 flex-1">{{ t.titulo }}</h3>
+            <div class="flex gap-2">
+              <button
+                (click)="toggleStatus(t)"
+                [disabled]="loading$ | async"
+                aria-label="Cambiar estado de tarea"
+                class="px-3 py-1 text-xs font-medium rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+                [class.bg-green-100]="t.estado === 'completada'"
+                [class.text-green-800]="t.estado === 'completada'"
+                [class.bg-yellow-100]="t.estado !== 'completada'"
+                [class.text-yellow-800]="t.estado !== 'completada'"
+              >
+                {{ t.estado === 'completada' ? '✓' : '○' }}
+              </button>
+              <button
+                (click)="deleteTask(t)"
+                [disabled]="loading$ | async"
+                aria-label="Eliminar tarea"
+                class="px-3 py-1 text-xs font-medium bg-red-100 text-red-800 rounded-full hover:bg-red-200 transition-colors disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+              >
+                🗑️
+              </button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mb-2" *ngIf="t.descripcion">{{ t.descripcion }}</p>
           <p class="text-sm text-slate-600">
             Estado:
             <span
@@ -42,5 +67,4 @@
   }
 
 </section>
-
 

@@ -1,34 +1,109 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8" />
-    <title>Bienvenido a To-Do App</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Bienvenido a To-Do App!</title>
     <style>
-        body { font-family: Arial, sans-serif; background-color: #f5f7fa; margin: 0; padding: 0; }
-        .container { background-color: #ffffff; padding: 24px; margin: 0 auto; max-width: 640px; border-radius: 8px; border: 1px solid #dde6f2; }
-        .cta { display: inline-block; background-color: #2563eb; color: #ffffff !important; text-decoration: none; padding: 12px 20px; border-radius: 6px; margin-top: 20px; }
-        p { color: #1f2937; line-height: 1.5; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 620px;
+            margin: 24px auto;
+            background-color: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+        .header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            padding: 32px 24px;
+            text-align: center;
+        }
+        .logo {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .header h1 {
+            color: #ffffff;
+            margin: 12px 0 0 0;
+            font-size: 26px;
+            font-weight: 700;
+        }
+        .content {
+            padding: 32px 28px;
+            line-height: 1.6;
+        }
+        .content h2 {
+            color: #0f172a;
+            font-size: 20px;
+            margin: 0 0 8px 0;
+        }
+        .button {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff !important;
+            padding: 12px 22px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 18px;
+        }
+        .meta {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 20px;
+        }
+        .footer {
+            background-color: #f1f5f9;
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>¡Hola {{ usuario.nombre }}!</h1>
-    <p>
-        Gracias por registrarte en To-Do App. A partir de ahora podrás organizar tus tareas
-        y compartirlas con tu equipo sin complicaciones.
-    </p>
-    <p>
-        Haz clic en el siguiente botón para acceder a tu panel e iniciar tu primera lista
-        de tareas.
-    </p>
-    <a class="cta" href="{{ frontend_url|default('https://todo-app.local/login') }}">
-        Ir a To-Do App
-    </a>
-    <p style="margin-top:24px;">
-        Si no esperabas este correo, ignóralo. Puedes escribirnos respondiendo a este mensaje si
-        necesitas ayuda.
-    </p>
-    <p style="margin-top:32px;color:#6b7280;">El equipo de To-Do App</p>
-</div>
+    <div class="container">
+        <div class="header">
+            <span class="logo">To-Do App</span>
+            <h1>¡Bienvenido!</h1>
+        </div>
+        <div class="content">
+            <h2>Hola, {{ usuario.nombre | default('nuevo usuario') }}</h2>
+            <p>
+                ¡Estamos encantados de tenerte con nosotros! Tu cuenta ha sido creada con éxito.
+                Ya puedes empezar a organizar tus tareas y a ser más productivo.
+            </p>
+            <p>
+                Para empezar, simplemente inicia sesión en la aplicación con tu email: <strong>{{ usuario.email }}</strong>.
+            </p>
+            <div style="text-align: center;">
+                <a href="{{ frontend_url ~ '/login' }}" class="button">
+                    Ir a la aplicación
+                </a>
+            </div>
+            <p class="meta">
+                Si tienes alguna pregunta, responde a este correo y te ayudaremos.
+            </p>
+        </div>
+        <div class="footer">
+            <p>&copy; {{ "now"|date("Y") }} To-Do App. Todos los derechos reservados.</p>
+        </div>
+    </div>
 </body>
 </html>

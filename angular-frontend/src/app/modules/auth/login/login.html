@@ -1,48 +1,68 @@
-<div class="login-card">
-  <div class="header">
-    <div class="logo-circle">
-      <i class="fa-solid fa-lock"></i>
-    </div>
-    <h2>Gestión de Tareas</h2>
+<div class="relative w-full max-w-md space-y-8 rounded-2xl bg-white/80 p-8 shadow-2xl shadow-blue-200/50 backdrop-blur-lg slide-in">
+  <div class="flex flex-col items-center justify-center w-full">
+    <h2 class="mt-6 text-center text-4xl font-extrabold tracking-tighter animated-gradient-text shadow-gradient">
+      Inicia Sesión
+    </h2>
+    <p class="mt-2 text-center text-sm text-gray-600 w-full">
+      ¿No tienes cuenta?
+      <a routerLink="/register" class="font-bold text-blue-600 hover:text-blue-700 transition-colors">
+        Regístrate aquí
+      </a>
+    </p>
   </div>
 
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
-
-    <div class="form-group" [class.error]="form.get('email')?.invalid && form.get('email')?.touched">
-      <label><i class="fa-solid fa-envelope"></i> Email</label>
-      <input type="email" formControlName="email" placeholder="usuario@correo.com">
-      <small *ngIf="form.get('email')?.invalid && form.get('email')?.touched">Email no válido</small>
-    </div>
-
-    <div class="form-group" [class.error]="form.get('password')?.invalid && form.get('password')?.touched">
-      <label><i class="fa-solid fa-key"></i> Contraseña</label>
-      <div class="password-wrapper">
-        <input type="password" formControlName="password" placeholder="••••••••">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="mt-8 space-y-6">
+    <div class="space-y-4">
+      <div class="relative card-fade-in" style="animation-delay: 0.1s">
+        <label for="email" class="sr-only">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          class="peer block w-full rounded-lg border-2 border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 transition-all duration-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-200 input-gradient"
+          [class.border-red-500]="form.get('email')?.touched && form.get('email')?.invalid"
+          placeholder="tu@email.com" />
+        <p *ngIf="form.get('email')?.touched && form.get('email')?.invalid" class="mt-2 text-xs text-red-600 animate-in fade-in">
+          Por favor, introduce un email válido.
+        </p>
       </div>
-      <small *ngIf="form.get('password')?.invalid && form.get('password')?.touched">Mínimo 6 caracteres</small>
-    </div>
 
-    <button type="submit" [disabled]="form.invalid || loading">
-      <ng-container *ngIf="!loading">
-        <span>Entrar al Sistema</span>
-        <i class="fa-solid fa-arrow-right"></i>
-      </ng-container>
-
-      <ng-container *ngIf="loading">
-        <i class="fa-solid fa-circle-notch fa-spin"></i>
-        <span>Cargando...</span>
-      </ng-container>
-    </button>
-
-
-    @if (errorMessage) {
-      <div class="mt-4 p-3 bg-red-100 border border-red-400 text-red-700 rounded">
-        {{ errorMessage }}
+      <div class="relative card-fade-in" style="animation-delay: 0.2s">
+        <label for="password" class="sr-only">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          class="peer block w-full rounded-lg border-2 border-gray-300 px-4 py-3 text-gray-900 placeholder-gray-500 transition-all duration-300 focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-200 input-gradient"
+          [class.border-red-500]="form.get('password')?.touched && form.get('password')?.invalid"
+          placeholder="Contraseña (mín. 6 caracteres)" />
+        <p *ngIf="form.get('password')?.touched && form.get('password')?.invalid" class="mt-2 text-xs text-red-600 animate-in fade-in">
+          La contraseña debe tener al menos 6 caracteres.
+        </p>
       </div>
-    }
-
-    <div class="footer">
-      <p>¿Nuevo aquí? <a [routerLink]="['/register']">Crear cuenta</a></p>
     </div>
+
+    <div class="card-fade-in" style="animation-delay: 0.3s">
+      <button
+        type="submit"
+        [disabled]="loading || form.invalid"
+        class="btn-animated w-full h-12 rounded-lg bg-gradient-to-r from-blue-600 to-blue-700 px-4 text-base font-bold text-white transition-all duration-300 ease-in-out hover:shadow-lg hover:shadow-blue-500/30 hover:scale-105 focus:outline-none focus:ring-4 focus:ring-blue-500/50 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50">
+
+        <span class="inline-flex items-center gap-2" *ngIf="!loading">
+          ✨ Iniciar Sesión
+        </span>
+        <span class="inline-flex items-center gap-2" *ngIf="loading">
+          <svg class="h-5 w-5 animate-spin text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Iniciando...
+        </span>
+      </button>
+    </div>
+
+    <p *ngIf="errorMessage" class="text-sm text-red-600 text-center font-medium animate-in fade-in">
+      {{ errorMessage }}
+    </p>
   </form>
 </div>

@@ -40,6 +40,7 @@ export class RegisterComponent implements OnInit {
     this.loading = true;
     this.auth.register(this.form.getRawValue() as any).subscribe({
       next: () => {
+        this.loading = false;
         this.toast.success('¡Cuenta creada! Ya puedes entrar 🚀');
         this.router.navigateByUrl('/login');
 

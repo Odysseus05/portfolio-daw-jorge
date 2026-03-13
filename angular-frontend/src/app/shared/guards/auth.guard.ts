@@ -1,14 +1,17 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
+import { AuthStore } from '../services/auth-store';
+import { ToastService } from '../services/toast.service';
 
 export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
-  const token = localStorage.getItem('token');
+  const authStore = inject(AuthStore);
+  const toastService = inject(ToastService);
 
-  if (token) {
+  if (authStore.isLoggedIn()) {
     return true;
-  } else {
-    router.navigate(['/login']);
-    return false;
   }
+
+  toastService.info('Inicia sesión para continuar');
+  return router.createUrlTree(['/login']);
 };

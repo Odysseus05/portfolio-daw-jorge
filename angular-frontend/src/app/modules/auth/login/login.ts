@@ -2,9 +2,8 @@ import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink, Router } from '@angular/router';
-
-import { AuthService } from '@shared/services/auth-service';
-
+import { AuthStore } from '@shared/services/auth-store';
+import { ToastService } from '@shared/services/toast.service';
 
 @Component({
   selector: 'app-login',
@@ -16,11 +15,12 @@ import { AuthService } from '@shared/services/auth-service';
 export class LoginComponent implements OnInit {
   private fb = inject(FormBuilder);
   private router = inject(Router);
-  private authService = inject(AuthService);
+  private authStore = inject(AuthStore);
+  private toastService = inject(ToastService);
 
   form!: FormGroup;
   loading: boolean = false;
-  errorMessage: string | null = null;
+  errorMessage: string = '';
 
   ngOnInit(): void {
     this.form = this.fb.group({
@@ -29,25 +29,28 @@ export class LoginComponent implements OnInit {
     });
   }
 
-  onSubmit(): void {
-    if (this.form.valid) {
-      this.loading = true;
-      this.errorMessage = null;
-
-      this.authService.login(this.form.value).subscribe({
-        next: (res: any) => {
-          this.loading = false;
-          console.log('Login OK');
-          this.router.navigate(['/tasks']);
-        },
-        error: (err: any) => {
-          this.loading = false;
-          this.errorMessage = 'Email o contraseña incorrectos';
-          console.error('Error capturado:', err);
-        }
-      });
-    } else {
+  async onSubmit(): Promise<void> {
+    if (this.form.invalid) {
       this.form.markAllAsTouched();
+      return;
+    }
+
+    this.loading = true;
+    this.errorMessage = '';
+
+    try {
+      await this.authStore.login(this.form.value);
+      this.loading = false;
+      this.toastService.success('¡Bienvenido!');
+      this.router.navigate(['/tasks']);
+    } catch (err: any) {
+      this.loading = false;
+      if (err.status === 401) {
+        this.errorMessage = 'Email o contraseña incorrectos';
+      } else {
+        this.errorMessage = err.error?.message || 'Error al iniciar sesión';
+      }
+      this.toastService.error(this.errorMessage);
     }
   }
 }

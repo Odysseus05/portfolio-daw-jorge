@@ -21,17 +21,11 @@ class AdministradorUsuarioService
     ) {}
 
 
-    /**
-     * Devuelve usuarios filtrando por nombre o email si se indica.
-     */
     public function listar(?string $busqueda = null): array
     {
         return $this->usuarioRepository->buscarPorEmailONombre($busqueda);
     }
 
-    /**
-     * Crea un usuario con los datos proporcionados y devuelve la entidad resultante.
-     */
     public function crear(array $payload): Usuario
     {
         $email = $payload['email'] ?? null;
@@ -44,7 +38,7 @@ class AdministradorUsuarioService
         $usuario = (new Usuario())
             ->setEmail($email)
             ->setNombre($payload['nombre'] ?? 'Usuario sin nombre')
-            ->setRoles($payload['roles'] ?? ['ROLE_USER']); // garantiza al menos ROLE_USER
+            ->setRoles($payload['roles'] ?? ['ROLE_USER']);
 
 
         $usuario->setPassword($this->passwordHasher->hashPassword($usuario, $password));
@@ -61,24 +55,17 @@ class AdministradorUsuarioService
             ]);
         }
 
-        $this->logger->info('Usuario creado por admin.', ['email' => $email]); // auditoría
+        $this->logger->info('Usuario creado por admin.', ['email' => $email]);
 
         return $usuario;
     }
 
-    /**
-     * Genera una contraseña temporal, la guarda y devuelve la versión en texto claro.
-     */
     public function resetearPassword(Usuario $usuario): string
     {
-        $passwordTemporal = bin2hex(random_bytes(4)); // 8 caracteres hexadecimales
+        $passwordTemporal = bin2hex(random_bytes(4));
 
         $usuario->setPassword($this->passwordHasher->hashPassword($usuario, $passwordTemporal));
         $this->entityManager->flush();
-
-        $this->logger->info('Password reseteada por admin.', ['usuarioId' => $usuario->getId()]);
-
-        return $passwordTemporal;
 
         $this->logger->info('Password reseteada por admin.', ['usuarioId' => $usuario->getId()]);
 
@@ -89,8 +76,6 @@ class AdministradorUsuarioService
             ]);
         }
         return $passwordTemporal;
-
     }
 
 }
-

@@ -1,0 +1,123 @@
+<nav class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a
+        routerLink="/tasks"
+        class="text-sm font-semibold text-slate-700 dark:text-slate-100 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded"
+      >
+        Tareas
+      </a>
+      <a
+        *ngIf="isAdmin()"
+        routerLink="/admin"
+        class="text-sm font-semibold text-primary hover:text-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 rounded"
+      >
+        Admin
+      </a>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2 rounded-full border border-slate-200/70 dark:border-slate-700/70 bg-white/70 dark:bg-slate-900/60 px-1.5 py-1 shadow-sm">
+        <button
+          type="button"
+          (click)="togglePreferences()"
+          [attr.aria-expanded]="showPreferences"
+          class="h-8 px-3 text-xs font-semibold rounded-full border border-slate-200 dark:border-slate-700 bg-white/90 dark:bg-slate-800/90 text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 2a2 2 0 012 2v1.1a5.98 5.98 0 011.86.77l.78-.78a2 2 0 112.83 2.83l-.78.78A5.98 5.98 0 0114.9 10H16a2 2 0 110 4h-1.1a5.98 5.98 0 01-.77 1.86l.78.78a2 2 0 11-2.83 2.83l-.78-.78A5.98 5.98 0 0110 17.9V19a2 2 0 11-4 0v-1.1a5.98 5.98 0 01-1.86-.77l-.78.78a2 2 0 11-2.83-2.83l.78-.78A5.98 5.98 0 013.1 14H2a2 2 0 110-4h1.1a5.98 5.98 0 01.77-1.86l-.78-.78a2 2 0 112.83-2.83l.78.78A5.98 5.98 0 016 5.1V4a2 2 0 012-2h2zm0 6a2 2 0 100 4 2 2 0 000-4z"/>
+          </svg>
+          Personalizar
+        </button>
+        <button
+          type="button"
+          (click)="toggleTheme()"
+          [attr.aria-pressed]="isDarkMode"
+          data-testid="theme-toggle"
+          class="h-8 px-3 text-xs font-semibold rounded-full border border-slate-200 dark:border-slate-700 bg-gradient-to-r from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-700 text-slate-700 dark:text-slate-100 hover:from-white hover:to-slate-100 dark:hover:from-slate-700 dark:hover:to-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 transition inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.95 3.05a1 1 0 010 1.41l-.7.7a1 1 0 11-1.41-1.41l.7-.7a1 1 0 011.41 0zM17 9a1 1 0 010 2h-1a1 1 0 110-2h1zM5.05 5.05a1 1 0 011.41 0l.7.7A1 1 0 115.75 7.17l-.7-.7a1 1 0 010-1.41zM4 10a1 1 0 01-1 1H2a1 1 0 110-2h1a1 1 0 011 1zm2.05 4.95a1 1 0 010 1.41l-.7.7a1 1 0 11-1.41-1.41l.7-.7a1 1 0 011.41 0zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zm4.24-1.76a1 1 0 011.41 0l.7.7a1 1 0 11-1.41 1.41l-.7-.7a1 1 0 010-1.41zM10 6a4 4 0 100 8 4 4 0 000-8z"/>
+          </svg>
+          {{ isDarkMode ? 'Modo claro' : 'Modo oscuro' }}
+        </button>
+        <button
+          type="button"
+          (click)="toggleContrast()"
+          [attr.aria-pressed]="isHighContrast"
+          class="h-8 px-3 text-xs font-semibold rounded-full border border-amber-300/60 dark:border-amber-500/60 bg-amber-50/80 dark:bg-amber-500/20 text-amber-700 dark:text-amber-200 hover:bg-amber-100 dark:hover:bg-amber-500/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/50 transition inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path d="M10 2a8 8 0 100 16V2zm1 2.06V15.94A6 6 0 0011 4.06z"/>
+          </svg>
+          {{ isHighContrast ? 'Contraste normal' : 'Alto contraste' }}
+        </button>
+      </div>
+      <div *ngIf="isLoggedIn()" class="flex items-center gap-2">
+        <div
+          class="h-9 w-9 rounded-full flex items-center justify-center text-xs font-semibold text-white border border-white/40 overflow-hidden"
+          [style.backgroundColor]="preferences.prefs().avatarColor"
+        >
+          <img
+            *ngIf="getAvatarSrc()"
+            [src]="getAvatarSrc()!"
+            alt="Avatar"
+            class="h-9 w-9 object-cover"
+          />
+          <span *ngIf="!getAvatarSrc()">{{ getInitials() }}</span>
+        </div>
+        <span class="text-xs text-slate-500 dark:text-slate-300">
+          {{ getDisplayName() }}
+        </span>
+      </div>
+      <button
+        type="button"
+        (click)="logout()"
+        data-testid="logout"
+        class="h-9 px-3 text-xs font-semibold rounded-md bg-primary text-white hover:bg-primary-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+      >
+        Cerrar sesión
+      </button>
+    </div>
+  </div>
+  <div *ngIf="showPreferences" class="border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-1 gap-4 md:grid-cols-3">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Nombre visible</label>
+        <input
+          type="text"
+          [value]="preferences.prefs().displayName"
+          (input)="updateDisplayName($any($event.target).value)"
+          placeholder="Tu nombre"
+          class="mt-1 h-10 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/30"
+        />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Avatar (URL)</label>
+        <input
+          type="text"
+          [value]="preferences.prefs().avatarUrl"
+          (input)="updateAvatarUrl($any($event.target).value)"
+          placeholder="/avatar-256.jpg o https://..."
+          class="mt-1 h-10 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3 text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-primary/30"
+        />
+        <button
+          type="button"
+          (click)="useLocalAvatar()"
+          class="mt-2 inline-flex h-8 items-center rounded-full border border-slate-200 dark:border-slate-700 px-3 text-xs font-semibold text-slate-700 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        >
+          Usar avatar local
+        </button>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Color de perfil</label>
+        <input
+          type="color"
+          [value]="preferences.prefs().avatarColor"
+          (input)="updateAvatarColor($any($event.target).value)"
+          class="mt-1 h-10 w-full rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 px-3"
+        />
+      </div>
+    </div>
+  </div>
+</nav>

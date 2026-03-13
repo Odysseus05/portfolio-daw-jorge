@@ -43,7 +43,6 @@ class TareaManager
             ->setTitulo($titulo)
             ->setDescripcion($payload['descripcion'] ?? null)
             ->setEstado($estado)
-           // ->setFechaCreacion(new \DateTimeImmutable())
             ->setUsuario($usuario);
 
         $this->entityManager->persist($tarea);

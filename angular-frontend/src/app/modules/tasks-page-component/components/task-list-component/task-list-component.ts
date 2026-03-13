@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { BehaviorSubject, of } from 'rxjs';
 import { catchError, finalize } from 'rxjs/operators';
 import { TaskApiService } from '@features/tasks/data/task-api.service';
-import { Task, TaskFilters } from '@shared/interfaces/tasks';
+import { Task, TaskFilters, TaskPayload } from '@shared/interfaces/tasks';
+import { ToastService } from '@shared/services/toast.service';
 
 @Component({
   selector: 'app-task-list',
@@ -15,6 +16,7 @@ import { Task, TaskFilters } from '@shared/interfaces/tasks';
 export class TaskListComponent implements OnInit {
 
   private readonly api = inject(TaskApiService);
+  private readonly toast = inject(ToastService);
 
   loading$ = new BehaviorSubject<boolean>(false);
   error$ = new BehaviorSubject<string | null>(null);
@@ -52,7 +54,7 @@ export class TaskListComponent implements OnInit {
   }
 
   getInProgressCount(): number {
-    return this.tasks.filter(t => t.estado === 'en_progreso').length;
+    return this.tasks.filter(t => t.estado === 'en progreso').length;
   }
 
   getPendingCount(): number {
@@ -62,5 +64,38 @@ export class TaskListComponent implements OnInit {
   getCompletionPercentage(): number {
     if (this.tasks.length === 0) return 0;
     return Math.round((this.getCompletedCount() / this.tasks.length) * 100);
+  }
+
+  deleteTask(task: Task): void {
+    const originalTasks = [...this.tasksSubject.value];
+    this.tasksSubject.next(this.tasks.filter(t => t.id !== task.id));
+    this.toast.success('Tarea eliminada correctamente', 5000, [
+      {
+        label: 'Deshacer',
+        action: () => {
+          this.tasksSubject.next(originalTasks);
+        }
+      }
+    ]);
+  }
+
+  toggleStatus(task: Task): void {
+    const newStatus = task.estado === 'completada' ? 'pendiente' : 'completada';
+    const payload: TaskPayload = {
+      titulo: task.titulo,
+      descripcion: task.descripcion,
+      estado: newStatus as 'pendiente' | 'en progreso' | 'completada',
+      fechaLimite: task.fechaLimite
+    };
+    this.api.updateTask(task.id, payload).subscribe({
+      next: () => {
+        this.toast.success(`Tarea marcada como ${newStatus}`);
+        this.loadTasks();
+      },
+      error: (err: any) => {
+        this.toast.error('No se pudo actualizar la tarea');
+        console.error('Error al actualizar tarea:', err);
+      }
+    });
   }
 }

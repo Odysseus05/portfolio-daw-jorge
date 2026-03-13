@@ -1,0 +1,3 @@
+:host input:focus {
+  outline: none;
+}

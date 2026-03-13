@@ -1,4 +1,5 @@
-et -e
+#!/usr/bin/env sh
+set -e
 
 APP_DIR="/var/www/app"
 
@@ -14,5 +15,4 @@ else
 fi
 
 exec "$@"
-
 
